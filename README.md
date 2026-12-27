@@ -13,3 +13,7 @@ I study economics at Zhejiang Gongshang University. I built three bilingual expe
 All calculations run locally. You can copy a prompt into Grok or solve it by hand. No sign-in is required for the exercises.
 
 To run offline, download this repository and open index.html.
+
+## Run a two-person round
+
+Move the seat slider on the homepage and take the scenario into the lab. Use **Copy challenge link** to send the same numbers and language to a partner. The URL excludes answers. Compare predictions on one device or solve independently and check together. Use **Try a twist** to test the next edge case.

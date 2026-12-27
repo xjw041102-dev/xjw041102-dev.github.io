@@ -1,6 +1,7 @@
 const get=id=>document.getElementById(id), write=(id,v)=>get(id).textContent=v
 const seats=Array.from({length:70},()=>get('seats').appendChild(document.createElement('i')))
 function venue(){
+ get('continueLab').href='lab.html#1/'+get('sold').value+',600,'+(get('crew').checked?5:0)+'/en'
  const n=+get('sold').value,c=get('crew').checked?40:0,net=n*12-600-c,min=Math.ceil((600+c)/12)
  seats.forEach((x,j)=>x.classList.toggle('paid',j<n))
  write('count',n+' / 70');write('balance',(net<0?'−':net>0?'+':'')+'¥'+Math.abs(net))

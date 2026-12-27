@@ -3,7 +3,7 @@ let cn=false,i=0,v=[],correct;
 const t=(en,zh)=>cn?zh:en, fmt=x=>x<0?'−¥'+(-x):'¥'+x;
 const specs=[[[0,100,40],[300,1200,600],[0,20,0]],[[1,100,20],[0,35,5],[0,200,30]],[[0,120,15],[5,90,30],[15,120,60]]];
 function init(reset=true){
- i=Number(location.hash.slice(1))-1;if(![0,1,2].includes(i))i=0;
+ i=level();if(![0,1,2].includes(i))i=0;
  if(reset)v=specs[i].map(a=>a[2]);
  document.documentElement.lang=cn?'zh-CN':'en';
  put('lang',t('中文','English'));put('inputs',t('Change one assumption','改变一个条件'));put('reset',t('Reset','重置'));
@@ -34,9 +34,9 @@ function draw(){
  labels=[t('Naive sum','简单相加'),t('Unique minutes','实际占用')];nums=[b+c,b+c-o];correct=b+c-overlap(a+30);w=t('Delay the lecture by 30 minutes. How many unique minutes?','课程推迟 30 分钟，实际共占用几分钟？');
  p=t('A commute starts at 08:00 for '+c+' minutes. A '+b+' minute lecture starts '+a+' minutes after departure and is then delayed by 30 minutes. Find the total minutes occupied by either activity. Exclude gaps and count overlap once. Give a test case for a planner.','通勤 08:00 开始，共 '+c+' 分钟。课程长 '+b+' 分钟，原定出发 '+a+' 分钟后开始，现推迟 30 分钟。求两段时间并集的分钟数，排除空档并去重，给出日程测试用例。');why=c+' + '+b+' − '+overlap(a+30)+' = '+correct;
  }
- put('label',[t('Event surplus / loss','活动结余或亏损'),t('Change vs. original','较原方案变化'),t('Time occupied','占用时间')][i]);put('result',r);put('formula',f);put('task',w);$('prompt').value=p;put('target',t('Numeric answer','填写数字'));put('solution',why);
+ put('label',[t('Event surplus / loss','活动结余或亏损'),t('Change vs. original','较原方案变化'),t('Time occupied','占用时间')][i]);put('result',r);put('formula',f);put('task',w);$('prompt').value=p;put('target',t('Your prediction','你的预测'));put('solution',why);
  $('chart').innerHTML=nums.map((x,j)=>'<div class=line>'+labels[j]+'<b>'+(i===2?x:fmt(x))+'</b></div><div class=track><i style="background:'+(x<0?'#ffad92':'#dafa83')+';width:'+100*Math.abs(x)/Math.max(1,...nums.map(Math.abs))+'%"></i></div>').join('')
+ refreshWorkshop()
 }
-$('judge').onsubmit=e=>{e.preventDefault();put('msg',+$('answer').value===correct?t('Correct. Ask your partner to change one input.','正确。换搭档改一个条件再试。'):t('Check the changed assumption and try again.','请核对变化的条件再试一次。'))};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);put('copy',t('Copied','已复制'))}catch{$('prompt').select();put('copy',t('Press ⌘C or Ctrl+C','按 ⌘C 或 Ctrl+C'))}};
-$('lang').onclick=()=>{cn=!cn;init(false)};$('reset').onclick=()=>init();window.onhashchange=()=>init();init()
+$('lang').onclick=()=>{cn=!cn;init(false)};$('reset').onclick=()=>init();

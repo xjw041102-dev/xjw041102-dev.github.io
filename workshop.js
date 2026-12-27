@@ -11,6 +11,7 @@ function challengeURL(){
  return 'https://xjw041102-dev.github.io/lab.html#'+(i+1)+'/'+v.join(',')+'/'+t('en','zh')
 }
 function refreshWorkshop(){
+ if(typeof refreshFeedback === "function")refreshFeedback()
  put('host',t('Host a workshop ↗','主持工作坊 ↗'))
  $('host').href='host.html#'+(i+1)+'/'+t('en','zh')
  put('share',t('Copy challenge link ↗','复制挑战链接 ↗'));$('url').hidden=true

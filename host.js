@@ -137,7 +137,7 @@ function render(){
   get('open').href=url; put('open',tr('Student view ↗','学生页 ↗'));
   get('link').value=url;get('link').hidden=true;
   put('copy',tr('Copy link','复制链接'));
-  put('join',tr('Pair up. Predict first, then compare. No account needed for the lab.','两人一组，先各自预测，再对照结果。实验页无需注册。'));
+  put('join',step===3?tr('Want to share feedback? Open Feedback at the bottom of the student page and copy your note to the host.','想反馈的话，在学生页底部展开“课后反馈”，复制后自行发给主持人。'):tr('Pair up. Predict first, then compare. No account needed for the lab.','两人一组，先各自预测，再对照结果。实验页无需注册。'));
   put('local',tr('Vote totals stay in this tab until you reload.','票数仅在当前页面保留，刷新后归零。'));
   put('export',tr('Download votes','下载票数'));get('export').disabled=!votes.flat().some(Boolean);
   put('print',tr('Print worksheet','打印练习单'));

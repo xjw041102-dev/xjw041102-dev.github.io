@@ -21,3 +21,10 @@ Project the host page and ask students to vote by show of hands. The QR code ope
 ## Run a two-person round
 
 Move the seat slider on the homepage and take the scenario into the lab. Use **Copy challenge link** to send the same numbers and language to a partner. The URL excludes answers. Compare predictions on one device or solve independently and check together. Use **Try a twist** to test the next edge case.
+
+## Two tests from my software
+
+- [Can a robot interrupt itself?](https://xjw041102-dev.github.io/#robot) Switch from 24 to 25 cm, then change whether the chat is waiting or already running. [Download the simulated results](robot-queue.csv) for 109 distances and both chat states.
+- [Replay a planner bug](https://xjw041102-dev.github.io/#replay) Grok Bot spotted a repeated deadline. In this independent replay I entered the same sample task with and without “today” in Comprehensive Plan v0.3.1.
+
+After a lab, open **Feedback** and select one point that was hard to follow. You can copy the draft and send it to the host yourself. Permission to quote it anonymously is optional.

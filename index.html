@@ -1,5 +1,5 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="description" content="Try three bilingual decision experiments by Gary Xia, an economics student building software in Hangzhou."><meta property="og:title" content="Gary Xia · Campus Lab"><meta property="og:description" content="Vote on a venue, price a notebook and test a planner. Three bilingual experiments for student teams."><meta property="og:image" content="https://xjw041102-dev.github.io/share.png"><meta property="og:type" content="website"><meta property="og:url" content="https://xjw041102-dev.github.io/"><meta name="twitter:card" content="summary_large_image"><title>Gary Xia · Economics, robotics and software</title><link rel=stylesheet href="style.css?v=2">
-<main><header><strong>Jiawei Xia</strong><nav><a href="#work">Software</a><a href="#field">Fieldwork</a><a href="#campus">Campus</a><a href="host.html#1/en">Host</a><a href="lab.html">Lab ↗</a></nav></header>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="description" content="Try three bilingual decision experiments by Gary Xia, an economics student building software in Hangzhou."><meta property="og:title" content="Gary Xia · Campus Lab"><meta property="og:description" content="Vote on a venue, price a notebook and test a planner. Three bilingual experiments for student teams."><meta property="og:image" content="https://xjw041102-dev.github.io/share.png"><meta property="og:type" content="website"><meta property="og:url" content="https://xjw041102-dev.github.io/"><meta name="twitter:card" content="summary_large_image"><title>Gary Xia · Economics, robotics and software</title><link rel=stylesheet href="style.css?v=2"><link rel=stylesheet href="cases.css?v=1">
+<main><header><strong>Jiawei Xia</strong><nav><a href="#work">Software</a><a href="#replay">Replay</a><a href="#robot">Robotics</a><a href="#field">Fieldwork</a><a href="#campus">Campus</a><a href="host.html#1/en">Host</a><a href="lab.html">Lab ↗</a></nav></header>
 <section class=hero><div><div class=bio><img src=gary.jpg alt="Gary Xia"><div><strong>Hi, I’m Gary.</strong><br>Economics · Hangzhou, China</div></div>
 <h1>Would you book<br>the room?</h1><p>70 students say yes. Only 40 pay. Drag the slider to find the break-even point.</p>
 <a id=continueLab class=cta href="lab.html#1">Take this to the lab ↗</a> <a class=alt href="#campus">About me ↓</a></div>
@@ -16,8 +16,78 @@
 <article><h3>Comprehensive Plan</h3><p>A lecture can fit inside a commute. I want to check off both without counting the time twice.</p><a href="https://github.com/xjw041102-dev/comprehensive-plan">Explore the planner ↗</a></article>
 <article><h3>YouShu Finance</h3><p>I built four views of the same financial picture, from individual transactions to a monthly budget. The demo opens with fictional data.</p><a href="https://github.com/xjw041102-dev/youshu-finance">See the ledger ↗</a></article>
 <article><h3>Relationship Notebook</h3><p>I wanted to remember what I promised someone the last time we spoke. This notebook connects a conversation with a follow-up date.</p><a href="https://github.com/xjw041102-dev/relationship-notebook">Explore the notebook ↗</a></article></div>
-<div class=white><small>How I use Grok Bot</small><h3>A deadline showed up twice.</h3><p>I asked Grok Bot to try a fresh copy of my planner. It entered a time in a task title and spotted it again beside the task. I now ask testers for the exact input, what they saw and what they expected.</p><a href="lab.html#3">Try a different planner test →</a></div></section>
+<article class="white split" id="replay">
+  <div class="caseText">
+    <small>How I use Grok Bot / Product testing</small>
+    <h3>One word. Two time stamps.</h3>
+    <p>I asked Grok Bot to try my planner. It spotted a repeated deadline. I ran the test again with and without “today” (今天). Both tasks were due at 15:00.</p>
+    <dl>
+      <dt>“Submit the budget by 15:00 <em>today</em>”</dt><dd>The title kept the time, too.</dd>
+      <dt>“Submit the budget by 15:00”</dt><dd>The title kept only “Submit the budget”.</dd>
+    </dl>
+    <a href="lab.html#3">Try a different planner test →</a>
+  </div>
+  <figure>
+    <video id="plannerFilm" controls playsinline muted preload="metadata" poster="planner-still.jpg" src="planner-replay.mp4" aria-label="Two sample tasks in Comprehensive Plan" aria-describedby="filmLabel"></video>
+    <figcaption id="filmLabel">Independent replay · Comprehensive Plan v0.3.1 · Sample data</figcaption>
+    <div class="moments" role="group" aria-label="Pause at a test result">
+      <button type="button" data-frame="6" aria-controls="plannerFilm">0:06　With “today”</button>
+      <button type="button" data-frame="12" aria-controls="plannerFilm">0:12　Without it</button>
+    </div>
+  </figure>
+</article>
+</section>
+<section id="robot" class="caseStudy">
+  <div class="line">
+    <small id="robotTag">Personal project / Companion robot simulator</small>
+    <button id="robotLang" type="button" lang="zh-CN">中文</button>
+  </div>
+  <h2 id="robotTitle">Can a robot interrupt itself?</h2>
+  <div class="bench">
+    <div class="scope">
+      <div class="line"><label for="distance" id="sensorLabel">Distance to obstacle</label><output id="reading" for="distance">24 cm</output></div>
+      <svg viewBox="0 0 460 155" aria-hidden="true">
+        <defs>
+          <pattern id="dotsGrid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".9" fill="#83ada0" opacity=".47"/></pattern>
+          <pattern id="stripes" width="5" height="5" patternTransform="rotate(40)" patternUnits="userSpaceOnUse"><path d="M0 0V5" stroke="#143833" stroke-width="2"/></pattern>
+        </defs>
+        <rect width="460" height="155" rx="12" fill="url(#dotsGrid)"/>
+        <path d="M8 133H451" stroke="#729589"/>
+        <g stroke="#0e3530" stroke-width="3">
+          <rect x="20" y="106" width="73" height="26" rx="13" fill="#739b8e"/>
+          <circle cx="34" cy="119" r="6" fill="#193b35"/><circle cx="79" cy="119" r="6" fill="#193b35"/>
+          <path d="M26 106l7-40h46l7 40Z" fill="#e3ebd4"/>
+          <rect x="35" y="81" width="38" height="9" rx="4" fill="#b6cfac"/>
+          <path d="M46 28v-9" stroke="#e3ebd4"/><circle cx="46" cy="15" r="5.5" fill="currentColor"/>
+          <rect x="12" y="28" width="82" height="46" rx="21" fill="#f4f4dd"/>
+          <rect x="36" y="38" width="56" height="27" rx="13" fill="#0e3530"/>
+          <path d="M57 48v7M77 48v7" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="94" cy="52" r="6" fill="currentColor"/>
+        </g>
+        <path d="M170 32v99" stroke="#dfeadc" stroke-width="1.3" stroke-dasharray="4 5"/>
+        <path id="beam" fill="currentColor" opacity=".2"/>
+        <path id="ray" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <g id="obstacle">
+          <rect y="34" width="19" height="98" rx="3" fill="currentColor"/>
+          <rect x="2" y="36" width="15" height="94" rx="2" fill="url(#stripes)"/>
+        </g>
+        <text x="170" y="22" fill="#e3ebd4" font-size="14" font-family="monospace" text-anchor="middle">25 cm</text>
+      </svg>
+      <input id="distance" type="range" min="12" max="120" value="24" step="1">
+      <div class="line edge"><span id="near">12 cm</span><div><button data-cm="24">24 cm</button> <button data-cm="25">25 cm</button></div><span id="far">120 cm</span></div>
+    </div>
+    <div class="queuePanel">
+      <p id="robotIntro">A child asks for a story. A sensor reading arrives a moment later. Which task goes first?</p>
+      <div class="timing" role="group" aria-label="Chat status"><button id="queued">Chat waiting</button><button id="running">Chat in progress</button></div>
+      <div id="sequence" aria-live="polite" aria-atomic="true">
+        <ol><li id="first"></li><li id="last"></li></ol>
+        <p id="takeaway"></p>
+      </div>
+    </div>
+  </div>
+  <div class="line dataRow"><span id="context">Software simulation · Each alert is a log entry.</span><a id="csvLink" download href="robot-queue.csv">218 test cases ↓ CSV</a></div>
+</section>
 <section id=field><small>03 / In the field</small><h2>What does the system have to do?</h2><div class=split><article class=white><small>July – August 2026 · 杭州云途智控</small><h3>Robotics sales engineering support</h3><p>I compared X30, X20 and Lite3 configurations for inspection, emergency response and security. I helped coordinate suppliers for DEEP Robotics and supported a live robot dog demo at Ferrero’s annual event, working with the client in English.</p></article><article class=white><small>Since December 2026 · KPMG</small><h3>Technology consulting intern</h3><p>I built a model to estimate how many users a supply chain platform might serve at once and how much capacity to reserve for peak demand. I also mapped integrations for a B2B procurement platform.</p></article></div></section>
-<section id=campus><div class=bio><img src=gary.jpg alt="Jiawei Xia"><div><strong>Jiawei (Gary) Xia · Class of 2027</strong><p>I study economics at Zhejiang Gongshang University. I build software with AI and work on technology consulting at KPMG.</p></div></div><small>04 / Campus leadership</small><h2>How I work with a team.</h2><div class=grid><article><h3>Home robotics</h3><p>I led a national student innovation project on home robots for families with young children. I divided up the research, compared products, assessed costs and presented our proposal.</p></article><article><h3>Challenge Cup</h3><p>I prepared the financial projections and financing plan for a project that won gold in Zhejiang’s 2026 Challenge Cup entrepreneurship competition.</p></article><article><h3>First-year support</h3><p>As an academic representative, I helped our class officers collect and relay over 20 comments and suggestions from classmates. I also helped first-year students settle in.</p></article></div>
+<section id=campus><div class=bio><img src=gary.jpg alt="Jiawei Xia"><div><strong>Jiawei (Gary) Xia · Class of 2027</strong><p>I study economics at Zhejiang Gongshang University. I build software with AI and work on technology consulting at KPMG.</p></div></div><small>04 / Campus leadership</small><h2>How I work with a team.</h2><div class=grid><article><h3>Home robotics</h3><p>I led a national student innovation project on home robots for families with young children. I divided up the research, compared products, assessed costs and presented our proposal.</p><a href="#robot">Try my robot simulator ↑</a></article><article><h3>Challenge Cup</h3><p>I prepared the financial projections and financing plan for a project that won gold in Zhejiang’s 2026 Challenge Cup entrepreneurship competition.</p></article><article><h3>First-year support</h3><p>As an academic representative, I helped our class officers collect and relay over 20 comments and suggestions from classmates. I also helped first-year students settle in.</p></article></div>
 <div class=dark><small>Workshop idea · Hangzhou</small><h2>Two students. One decision.</h2><p>One student predicts the answer. A partner asks Grok to challenge it. Together they test the numbers, then change one assumption. A week later I’d ask what they used again.</p><p><a class="cta" href="host.html#1/en">Run a 12-minute workshop ↗</a> <a class="alt" lang="zh" href="host.html#1/zh">中文主持页 ↗</a></p><nav><a href="lab.html#1">Book a room ↗</a><a href="lab.html#2">Test a discount ↗</a><a href="lab.html#3">Catch a time bug ↗</a></nav></div></section>
-<footer>Jiawei Xia · Hangzhou<nav><a href="https://www.linkedin.com/in/jiawei-xia-498645450/">LinkedIn ↗</a><a href="https://github.com/xjw041102-dev">GitHub ↗</a></nav></footer></main><script src="portfolio.js?v=2"></script></html>
+<footer>Jiawei Xia · Hangzhou<nav><a href="https://www.linkedin.com/in/jiawei-xia-498645450/">LinkedIn ↗</a><a href="https://github.com/xjw041102-dev">GitHub ↗</a></nav></footer></main><script src="portfolio.js?v=2"></script><script src="cases.js?v=1"></script></html>

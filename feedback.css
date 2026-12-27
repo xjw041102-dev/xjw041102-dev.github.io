@@ -1,0 +1,15 @@
+#feedback{margin-top:24px;padding-block:18px}
+#feedback summary{margin:0}
+#feedback .note{max-width:none;margin:10px 0 22px}
+#feedback .split>div{min-width:0}
+#feedback fieldset{border:0;padding:0;margin:0 0 15px;min-width:0}
+#feedback legend,#feedback label[for]{display:block;font-weight:600;margin-bottom:7px;padding:0}
+#feedback fieldset label{display:inline-flex;align-items:center;gap:6px;margin-right:10px;min-height:36px;cursor:pointer}
+#feedback input{width:18px;height:18px;accent-color:#186451;margin:0;flex:none}
+#feedback select{display:block;font:inherit;color:inherit;background:#eef2e9;border:0;border-radius:10px;padding:10px;width:100%;margin:0 0 20px;font-size:16px}
+#feedback textarea{display:block;min-height:0;margin:0;overflow-wrap:anywhere;color:inherit}
+#feedback .permission{display:flex;gap:8px;align-items:center;font-size:15px;margin:14px 0;cursor:pointer}
+#feedback .line{justify-content:flex-start;gap:8px}
+#feedbackClear{background:#eef2e9;color:#103c34}
+#feedbackCopy:disabled{background:#dce6df;color:#4a635d;cursor:default}
+#feedbackStatus{font-size:15px;font-weight:600;margin-top:10px}

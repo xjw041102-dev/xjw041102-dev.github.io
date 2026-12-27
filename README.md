@@ -14,6 +14,10 @@ All calculations run locally. You can copy a prompt into Grok or solve it by han
 
 To run offline, download this repository and open index.html.
 
+## [Run a 12-minute workshop](https://xjw041102-dev.github.io/host.html#1/en) · [中文主持页](https://xjw041102-dev.github.io/host.html#1/zh)
+
+Project the host page and ask students to vote by show of hands. The QR code opens the matching challenge on their phones. Tally by hand, ask Grok for a prediction, show the calculation and change one assumption. The host can print a worksheet or download the vote totals as a CSV. The poll has no server and collects no names.
+
 ## Run a two-person round
 
 Move the seat slider on the homepage and take the scenario into the lab. Use **Copy challenge link** to send the same numbers and language to a partner. The URL excludes answers. Compare predictions on one device or solve independently and check together. Use **Try a twist** to test the next edge case.

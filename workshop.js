@@ -11,6 +11,8 @@ function challengeURL(){
  return 'https://xjw041102-dev.github.io/lab.html#'+(i+1)+'/'+v.join(',')+'/'+t('en','zh')
 }
 function refreshWorkshop(){
+ put('host',t('Host a workshop ↗','主持工作坊 ↗'))
+ $('host').href='host.html#'+(i+1)+'/'+t('en','zh')
  put('share',t('Copy challenge link ↗','复制挑战链接 ↗'));$('url').hidden=true
  put('pair',t('Your partner gets the same inputs, without your answer.','搭档将收到相同的参数，看不到你的答案。'))
  put('challenge',t('Try a twist','换个条件'))

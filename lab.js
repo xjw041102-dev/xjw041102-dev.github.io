@@ -22,12 +22,12 @@ function draw(){
  if(i===0){
  let k=Math.ceil((b+8*c)/12);r=fmt(12*a-b-8*c);f=t('Break-even at '+k+' paid tickets.','回本需要 '+k+' 张付费票。')+' '+a+' × 12 − '+b+' − '+8*c+' = '+(12*a-b-8*c);
  labels=[t('Ticket revenue','票款'),t('Total cost','总支出')];nums=[20*a,b+8*(a+c)];
- correct=Math.ceil((b+8*(c+5))/12);w=t('Add five more volunteers. How many paid tickets now?','再增加五名志愿者，需要多少张付费票才能回本？');
- p=t('Room ¥'+b+', ticket ¥20, cost ¥8 per person. We have '+a+' paid guests and '+c+' unpaid volunteers. Add five more unpaid volunteers. Find the minimum total paid tickets to cover costs. Check one fewer.','场地费 '+b+' 元，票价 20 元，每人支出 8 元。已有 '+a+' 名付费观众、'+c+' 名免费志愿者。再加五名免费志愿者，最少总共要卖多少张票？少一张验算。');why='⌈('+b+' + 8 × '+(c+5)+') / 12⌉ = '+correct+' · '+(correct-1)+' → '+fmt((correct-1)*12-b-8*(c+5))
+ correct=Math.ceil((b+8*(c+5))/12);w=t('Add 5 volunteers ('+c+' → '+(c+5)+'). How many paid tickets would cover all costs?', '志愿者从 '+c+' 人增至 '+(c+5)+' 人。最少卖多少张票能回本？');
+ p=t('Room ¥'+b+', ticket ¥20, cost ¥8 per person. We have '+a+' paid guests and '+c+' unpaid volunteers. Add five more unpaid volunteers. Find the minimum total paid tickets to cover costs. Check one fewer.','场地费 '+b+' 元，票价 20 元，每人支出 8 元。已有 '+a+' 名付费观众、'+c+' 名免费志愿者。再加五名免费志愿者，最少总共要卖多少张票？少一张验算。');why='⌈('+b+' + 8 × '+(c+5)+') / 12⌉ = '+correct+' · '+(correct-1)+' → '+fmt((correct-1)*12-b-8*(c+5))+' · '+correct+' → '+fmt(correct*12-b-8*(c+5))
  }else if(i===1){
  let m=22-b,g=22*a;r=fmt(m*c-g);f=t('Change in contribution. Each discounted sale adds ','总贡献变化。每卖一本折后贡献 ')+fmt(m)+'.';
  labels=[t('Original contribution','原总贡献'),t('After discount','折后总贡献')];nums=[g,m*c];correct=m>0?Math.ceil(g/m):-1;
- w=t('How many orders match or beat the original total? Enter −1 if impossible.','折后至少多少单才能达到原贡献？无法达到填 −1。');
+ w=t('How many orders match or beat the original total contribution? Enter −1 if impossible.','折后至少多少单才能达到原贡献？无法达到填 −1。');
  p=t('We sold '+a+' books at ¥40. Unit cost is ¥18. Cut the price by ¥'+b+'. At '+c+' orders what changes? Find the minimum orders to match or beat original total contribution, or return -1 if impossible. Explain.','原售 '+a+' 本，每本 40 元，成本 18 元。每本降价 '+b+' 元，卖 '+c+' 本的总贡献变化多少？达到原贡献的最低订单量是多少？不可能请答 -1，并解释。');why=m>0?'⌈'+g+' / '+m+'⌉ = '+correct:t('Each sale contributes zero or less. More orders cannot recover a positive total.','每单贡献不大于零，无法恢复原来的正贡献。')
  }else{
  const overlap=(x)=>Math.max(0,Math.min(b,c-x));let o=overlap(a);r=(b+c-o)+t(' min',' 分钟');f=t('Shared time','重叠时长')+' '+o+' · '+c+' + '+b+' − '+o+' = '+(b+c-o);

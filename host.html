@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Lab · A 12-minute workshop</title>
+<meta name="description" content="Run a small workshop in English or Chinese. Pair up, test a prediction with Grok, and check the answer together.">
+<link rel="stylesheet" href="host.css?v=1">
+</head>
+<body>
+<main>
+<header><a href="index.html">← Gary Xia</a><b>Campus Lab</b><button id="lang" type="button">中文</button></header>
+<nav id="modes" aria-label="Experiments"></nav>
+<div class="layout">
+  <section class="play">
+    <div class="meta"><span id="step"></span><span id="duration"></span></div>
+    <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h1 id="title"></h1><p id="brief"></p>
+    <div id="content"></div>
+    <div class="controls">
+      <div class="clock"><output id="counter" role="timer">02:00</output><button id="timer"></button><button id="reset" aria-label="Reset timer">↻</button></div>
+      <div class="buttons"><button id="prev">←</button><button id="next"></button></div>
+    </div>
+  </section>
+  <aside>
+    <div class="meta"><span id="scan"></span><span>↗</span></div>
+    <a id="code" target="_blank" rel="noopener"></a>
+    <div class="twins"><a id="open" target="_blank" rel="noopener"></a><button id="copy"></button></div>
+    <input type="text" readonly hidden id="link" aria-label="Student link">
+    <p id="join"></p>
+  </aside>
+</div>
+<footer><span id="local"></span><div><button id="export"></button><button id="print"></button></div></footer>
+</main>
+<article id="paper"></article>
+<script src="codes.js?v=1"></script>
+<script src="host.js?v=1"></script>
+</body>
+</html>

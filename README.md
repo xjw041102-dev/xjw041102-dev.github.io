@@ -25,6 +25,6 @@ Move the seat slider on the homepage and take the scenario into the lab. Use **C
 ## Two tests from my software
 
 - [Can a robot interrupt itself?](https://xjw041102-dev.github.io/#robot) Switch from 24 to 25 cm, then change whether the chat is waiting or already running. [Download the simulated results](robot-queue.csv) for 109 distances and both chat states.
-- [Replay a planner bug](https://xjw041102-dev.github.io/#replay) Grok Bot spotted a repeated deadline. In this independent replay I entered the same sample task with and without “today” in Comprehensive Plan v0.3.1.
+- [Watch Grok Bot test my planner](https://xjw041102-dev.github.io/#replay) Grok Bot entered three sample tasks in Comprehensive Plan v0.3.1 and reloaded the page. The deadlines were correct, but the titles repeated the time when the date came first. [Original recording](grok-planner.mp4) · [Independent two-input replay](planner-replay.mp4)
 
 After a lab, open **Feedback** and select one point that was hard to follow. You can copy the draft and send it to the host yourself. Permission to quote it anonymously is optional.

@@ -1,5 +1,5 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="description" content="Try three bilingual decision experiments by Gary Xia, an economics student building software in Hangzhou."><meta property="og:title" content="Gary Xia · Campus Lab"><meta property="og:description" content="Vote on a venue, price a notebook and test a planner. Three bilingual experiments for student teams."><meta property="og:image" content="https://xjw041102-dev.github.io/share.png"><meta property="og:type" content="website"><meta property="og:url" content="https://xjw041102-dev.github.io/"><meta name="twitter:card" content="summary_large_image"><title>Gary Xia · Economics, robotics and software</title><link rel=stylesheet href="style.css?v=2"><link rel=stylesheet href="cases.css?v=1">
-<main><header><strong>Jiawei Xia</strong><nav><a href="#work">Software</a><a href="#replay">Replay</a><a href="#robot">Robotics</a><a href="#field">Fieldwork</a><a href="#campus">Campus</a><a href="host.html#1/en">Host</a><a href="lab.html">Lab ↗</a></nav></header>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="description" content="Try three bilingual decision experiments by Gary Xia, an economics student building software in Hangzhou."><meta property="og:title" content="Gary Xia · Campus Lab"><meta property="og:description" content="Vote on a venue, price a notebook and test a planner. Three bilingual experiments for student teams."><meta property="og:image" content="https://xjw041102-dev.github.io/share.png"><meta property="og:type" content="website"><meta property="og:url" content="https://xjw041102-dev.github.io/"><meta name="twitter:card" content="summary_large_image"><title>Gary Xia · Economics, robotics and software</title><link rel=stylesheet href="style.css?v=2"><link rel=stylesheet href="cases.css?v=2">
+<main><header><strong>Jiawei Xia</strong><nav><a href="#work">Software</a><a href="#replay">Grok Bot</a><a href="#robot">Robotics</a><a href="#field">Fieldwork</a><a href="#campus">Campus</a><a href="host.html#1/en">Host</a><a href="lab.html">Lab ↗</a></nav></header>
 <section class=hero><div><div class=bio><img src=gary.jpg alt="Gary Xia"><div><strong>Hi, I’m Gary.</strong><br>Economics · Hangzhou, China</div></div>
 <h1>Would you book<br>the room?</h1><p>70 students say yes. Only 40 pay. Drag the slider to find the break-even point.</p>
 <a id=continueLab class=cta href="lab.html#1">Take this to the lab ↗</a> <a class=alt href="#campus">About me ↓</a></div>
@@ -18,22 +18,35 @@
 <article><h3>Relationship Notebook</h3><p>I wanted to remember what I promised someone the last time we spoke. This notebook connects a conversation with a follow-up date.</p><a href="https://github.com/xjw041102-dev/relationship-notebook">Explore the notebook ↗</a></article></div>
 <article class="white split" id="replay">
   <div class="caseText">
-    <small>How I use Grok Bot / Product testing</small>
-    <h3>One word. Two time stamps.</h3>
-    <p>I asked Grok Bot to try my planner. It spotted a repeated deadline. I ran the test again with and without “today” (今天). Both tasks were due at 15:00.</p>
-    <dl>
-      <dt>“Submit the budget by 15:00 <em>today</em>”</dt><dd>The title kept the time, too.</dd>
-      <dt>“Submit the budget by 15:00”</dt><dd>The title kept only “Submit the budget”.</dd>
-    </dl>
-    <a href="lab.html#3">Try a different planner test →</a>
+    <div class="caseIntro"><small>Grok Bot / Browser test</small>
+    <h3>Why does 15:00 appear twice?</h3>
+    <p>I asked Grok Bot to test my planner with and without the word “today,” then pick a third test. It swapped “today” for “tomorrow.”</p>
+    </div>
+    <div class="zoomStrip" aria-hidden="true"><small>Task close-up</small><canvas id="taskDetail" width="326" height="128"></canvas></div>
+    <div class="finding">
+    <p>My planner set all three deadlines correctly. It finds 15:00 even after “today” or “tomorrow,” but only removes it from the title when the time comes first.</p>
+    <details>
+      <summary>See the three inputs</summary>
+      <dl>
+        <dt lang="zh-CN">今天 15:00 前提交预算</dt><dd>Today at 15:00. The title kept the date and time.</dd><dt lang="zh-CN">15:00 前提交预算</dt><dd>Today at 15:00. The title read “Submit the budget.”</dd><dt lang="zh-CN">明天 15:00 前提交预算</dt><dd>Tomorrow at 15:00. The title kept the date and time.</dd>
+      </dl>
+    </details>
+    <div class="filmLinks">
+      <a href="https://github.com/xjw041102-dev/comprehensive-plan/blob/149ddde9c692e615d52e6709c53581805c8478fe/site/task-time.js#L8-L19">See the rule ↗</a>
+      <a href="lab.html#3">Try a planner challenge →</a>
+    </div>
+    </div>
   </div>
   <figure>
-    <video id="plannerFilm" controls playsinline muted preload="metadata" poster="planner-still.jpg" src="planner-replay.mp4" aria-label="Two sample tasks in Comprehensive Plan" aria-describedby="filmLabel"></video>
-    <figcaption id="filmLabel">Independent replay · Comprehensive Plan v0.3.1 · Sample data</figcaption>
+    <video id="plannerFilm" controls playsinline muted preload="metadata" poster="grok-planner.jpg" src="grok-planner.mp4" width="1280" height="800" aria-label="Grok Bot testing Comprehensive Plan with three sample tasks" aria-describedby="filmLabel filmCaption"></video>
     <div class="moments" role="group" aria-label="Pause at a test result">
-      <button type="button" data-frame="6" aria-controls="plannerFilm">0:06　With “today”</button>
-      <button type="button" data-frame="12" aria-controls="plannerFilm">0:12　Without it</button>
+      <button type="button" data-start="2.36" data-result="6.24" data-frame="7" data-text="The first task shows 15:00 twice, once as the deadline and once in the title." aria-controls="plannerFilm" aria-pressed="false"><time>0:07</time>Today</button>
+      <button type="button" data-start="8.72" data-result="12.2" data-frame="13" data-text="Starting the task with 15:00 leaves just “Submit the budget” in the title." aria-controls="plannerFilm" aria-pressed="false"><time>0:13</time>Time first</button>
+      <button type="button" data-start="14.6" data-result="18.52" data-frame="20" data-text="The planner moves to Tuesday, December 29. The title repeats 15:00 again." aria-controls="plannerFilm" aria-pressed="false"><time>0:20</time>Tomorrow</button>
+      <button type="button" data-start="21.16" data-result="21.16" data-frame="23" data-text="Reloading returns to Monday, December 28. The two titles still differ." aria-controls="plannerFilm" aria-pressed="false"><time>0:23</time>Reload</button>
     </div>
+    <p id="filmCaption">Watch Grok Bot enter three versions of “Submit the budget by 15:00” in a blank planner.</p>
+    <figcaption id="filmLabel" class="filmBar"><span>Grok Bot · Comprehensive Plan v0.3.1 · 26 s</span><a href="grok-planner.mp4" download>Original MP4 ↓</a></figcaption>
   </figure>
 </article>
 </section>
@@ -90,4 +103,4 @@
 <section id=field><small>03 / In the field</small><h2>What does the system have to do?</h2><div class=split><article class=white><small>July – August 2026 · 杭州云途智控</small><h3>Robotics sales engineering support</h3><p>I compared X30, X20 and Lite3 configurations for inspection, emergency response and security. I helped coordinate suppliers for DEEP Robotics and supported a live robot dog demo at Ferrero’s annual event, working with the client in English.</p></article><article class=white><small>Since December 2026 · KPMG</small><h3>Technology consulting intern</h3><p>I built a model to estimate how many users a supply chain platform might serve at once and how much capacity to reserve for peak demand. I also mapped integrations for a B2B procurement platform.</p></article></div></section>
 <section id=campus><div class=bio><img src=gary.jpg alt="Jiawei Xia"><div><strong>Jiawei (Gary) Xia · Class of 2027</strong><p>I study economics at Zhejiang Gongshang University. I build software with AI and work on technology consulting at KPMG.</p></div></div><small>04 / Campus leadership</small><h2>How I work with a team.</h2><div class=grid><article><h3>Home robotics</h3><p>I led a national student innovation project on home robots for families with young children. I divided up the research, compared products, assessed costs and presented our proposal.</p><a href="#robot">Try my robot simulator ↑</a></article><article><h3>Challenge Cup</h3><p>I prepared the financial projections and financing plan for a project that won gold in Zhejiang’s 2026 Challenge Cup entrepreneurship competition.</p></article><article><h3>First-year support</h3><p>As an academic representative, I helped our class officers collect and relay over 20 comments and suggestions from classmates. I also helped first-year students settle in.</p></article></div>
 <div class=dark><small>Workshop idea · Hangzhou</small><h2>Two students. One decision.</h2><p>One student predicts the answer. A partner asks Grok to challenge it. Together they test the numbers, then change one assumption. A week later I’d ask what they used again.</p><p><a class="cta" href="host.html#1/en">Run a 12-minute workshop ↗</a> <a class="alt" lang="zh" href="host.html#1/zh">中文主持页 ↗</a></p><nav><a href="lab.html#1">Book a room ↗</a><a href="lab.html#2">Test a discount ↗</a><a href="lab.html#3">Catch a time bug ↗</a></nav></div></section>
-<footer>Jiawei Xia · Hangzhou<nav><a href="https://www.linkedin.com/in/jiawei-xia-498645450/">LinkedIn ↗</a><a href="https://github.com/xjw041102-dev">GitHub ↗</a></nav></footer></main><script src="portfolio.js?v=2"></script><script src="cases.js?v=1"></script></html>
+<footer>Jiawei Xia · Hangzhou<nav><a href="https://www.linkedin.com/in/jiawei-xia-498645450/">LinkedIn ↗</a><a href="https://github.com/xjw041102-dev">GitHub ↗</a></nav></footer></main><script src="portfolio.js?v=2"></script><script src="cases.js?v=2"></script></html>

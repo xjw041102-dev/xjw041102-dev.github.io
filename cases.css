@@ -1,12 +1,8 @@
 #robot,#replay{scroll-margin-top:24px}
-#replay{grid-template-columns: .86fr 1.14fr;align-items:center;margin-top:18px}
 #replay h3{font:400 clamp(32px,3vw,44px)/1.02 Georgia,serif;letter-spacing:-.04em}
 #replay dt{font-weight:650;line-height:1.4}
 #replay dd{color:#3b5952;margin:3px 0 12px}
-#replay em{font-style:normal;background:#dafa83;padding:0 3px}
-#replay figure{margin:0;min-width:0}
-#replay video{display:block;width:100%;background:#102e2b;border-radius:13px;aspect-ratio:16/9;box-shadow:0 3px 22px #102e2b18}
-#replay figcaption,.dataRow{font-size:14px;color:#3b5952;padding-top:12px}
+.dataRow{font-size:14px;color:#3b5952;padding-top:12px}
 #robot{--signal:#dafa83;padding:30px 0}
 #robot.alert{--signal:#ffbd96}
 #robot small{margin:0}
@@ -33,10 +29,9 @@
 #takeaway{margin:0;min-height:4.5em;color:#3b5952}
 #robot:lang(zh-CN) h2{letter-spacing:0;font-size:clamp(30px,4vw,50px);font-family:system-ui;font-weight:600}
 @media(max-width:820px){
- .bench,#replay{grid-template-columns:1fr}
+ .bench{grid-template-columns:1fr}
  .scope svg{max-height:200px}
  #takeaway{min-height:0}
- #replay{gap:22px}
 }
 @media(max-width:520px){
  #robot>.line:first-child{flex-wrap:nowrap}
@@ -59,11 +54,7 @@
  #reading{font-size:22px}
  #robot h2{font-size:32px}
 }
-.moments{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.moments button{background:#e4eadd;color:inherit;font-size:14px;padding:10px 15px}
-.moments button:hover,.moments button[aria-pressed=true]{background:#dafa83}
 @media(max-width:520px){
- .moments button{padding:10px 8px;font-size:13px}
  header nav{display:grid;grid-template-columns:repeat(3,auto);gap:10px 20px;width:100%}
  header nav a:nth-child(3n){text-align:right}
  header nav a:nth-child(3n+2){text-align:center}
@@ -71,4 +62,41 @@
 @media(max-width:520px){
  header{position:relative;gap:13px}
  header nav a:last-child{position:absolute;top:10px;right:0;border-radius:24px;padding:4px 14px;background:#dafa83;font-weight:650}
+}
+#replay{margin-top:18px;align-items:center;grid-template-columns:minmax(0,.79fr) minmax(0,1.21fr);gap:clamp(20px,3vw,36px)}
+#replay .caseText p{font-size:16px;line-height:1.48}
+#replay figure{margin:0;min-width:0}
+#replay video{display:block;width:100%;height:auto;aspect-ratio:8/5;background:#102e2b;border-radius:13px;box-shadow:0 3px 22px #102e2b18}
+#replay .filmBar{display:flex;align-items:baseline;justify-content:space-between;color:#416055;gap:8px;flex-wrap:wrap;font-size:14px;padding-top:14px}
+#replay #filmCaption{color:#103c34;font-weight:500;line-height:1.4;min-height:3.5em;margin:0;padding:10px 0 0;font-size:16px}
+#replay .moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
+#replay .moments button{color:inherit;font-size:14px;text-align:left;border-radius:10px;padding:11px 12px;line-height:1.3;background:#eef2e9}
+#replay .moments button:hover{background:#e1ebd6}
+#replay .moments button[aria-pressed=true]{background:#dafa83;box-shadow:inset 0 0 0 1px #103c3459}
+#replay .moments time{display:block;font:13px ui-monospace,monospace;color:#35564a;margin-bottom:4px;font-variant-numeric:tabular-nums}
+#replay .filmLinks{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font-size:15px}
+#replay .caseText details{margin:8px 0 14px}
+#replay .caseText summary{font-size:15px;margin:12px 0}
+#replay .zoomStrip{max-width:410px;padding:12px 14px;background:#edf3ed;border-radius:14px;margin:0 0 18px}
+#replay .zoomStrip small{color:#35564a;font-size:11px;line-height:1;margin:0 0 9px}
+#taskDetail{display:block;width:100%;height:auto;border-radius:6px;background:white}
+@media(max-width:990px){
+ #replay{grid-template-columns:minmax(0,1fr);gap:0}
+ #replay .caseText,#replay figure{display:contents}
+ #replay .caseText p{max-width:none}
+ #replay .caseIntro{order:1}
+ #replay video{order:2}
+ #replay .zoomStrip{order:3;margin:12px 0 0;width:100%;justify-self:center}
+ #replay .moments{order:4}
+ #replay #filmCaption{order:5}
+ #replay .filmBar{order:6;padding:8px 0 15px;margin-bottom:14px;border-bottom:1px solid #dce5df}
+ #replay .finding{order:7}
+}
+@media(max-width:580px){
+ #replay .moments{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #replay .moments button{padding:9px 12px;font-size:13px}
+ #replay .caseText p{font-size:15px;margin-bottom:12px}
+ #replay #filmCaption{min-height:5em;font-size:15px}
+ #replay h3{font-size:32px;margin-bottom:10px}
+ #replay .zoomStrip{padding:10px}
 }

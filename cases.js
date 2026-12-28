@@ -55,18 +55,55 @@
 
 ;(() => {
   const film = document.getElementById('plannerFilm')
-  const points = [...document.querySelectorAll('[data-frame]')]
-  function select(active) {
-    points.forEach(point => point.setAttribute('aria-pressed', String(active === point)))
+  const points = [...document.querySelectorAll('#replay [data-frame]')]
+  const caption = document.getElementById('filmCaption')
+  const intro = caption.textContent
+  const lens = document.getElementById('taskDetail')
+  const context = lens.getContext('2d')
+  const poster = new Image()
+  const steps = [
+    'Grok Bot types “Submit the budget by 15:00 today.” Watch the deadline field.',
+    'Grok Bot drops “today” and starts with the time. The deadline stays at 15:00.',
+    'Grok Bot changes “today” to “tomorrow.” The date field switches to December 29.'
+  ]
+  // Follow the input field or the saved rows in the original 1280 × 800 recording.
+  function crop(source, t) {
+    let y = 358
+    if (t >= 8.72 && t < 12.2) y = 427
+    if (t >= 14.6 && t < 18.52) y = 491
+    if (t >= 18.52 && t < 20.96) y = 392
+    if (context) context.drawImage(source, 322, y, lens.width, lens.height, 0, 0, lens.width, lens.height)
   }
-  points.forEach(point => point.onclick = () => {
+  poster.onload = () => { if (!film.currentTime && film.paused) crop(poster, 23) }
+  poster.src = film.poster
+
+  function update(t = film.currentTime) {
+    const active = points.filter(point => Number(point.dataset.start) <= t).pop()
+    const typing = steps[points.indexOf(active)]
+    let text = active ? active.dataset.text : intro
+    if (typing && t < Number(active.dataset.result)) text = typing
+    if (text !== caption.textContent) caption.textContent = text
+    for (const point of points) {
+      const selected = String(point === active)
+      if (point.getAttribute('aria-pressed') !== selected) point.setAttribute('aria-pressed',selected)
+    }
+    if (!film.seeking && film.readyState >= 2) crop(film,t)
+  }
+  points.forEach(point => point.addEventListener('click', () => {
     film.pause()
+    if (film.readyState === 0) film.preload = 'auto'
     film.currentTime = Number(point.dataset.frame)
-    select(point)
-  })
-  film.addEventListener('play', () => select(null))
-  film.addEventListener('seeked', () => {
-    const active = points.find(point => Math.abs(film.currentTime - Number(point.dataset.frame)) < .1)
-    select(film.paused ? active : null)
-  })
+    update()
+  }))
+  film.addEventListener('seeked', () => update())
+  film.addEventListener('pause', () => update())
+  if (film.requestVideoFrameCallback) {
+    const paint = (_, frame) => {
+      update(frame.mediaTime)
+      film.requestVideoFrameCallback(paint)
+    }
+    film.addEventListener('play', () => film.requestVideoFrameCallback(paint), {once:true})
+  } else {
+    film.addEventListener('timeupdate', () => update())
+  }
 })()

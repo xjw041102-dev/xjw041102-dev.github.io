@@ -22,9 +22,10 @@ Project the host page and ask students to vote by show of hands. The QR code ope
 
 Move the seat slider on the homepage and take the scenario into the lab. Use **Copy challenge link** to send the same numbers and language to a partner. The URL excludes answers. Compare predictions on one device or solve independently and check together. Use **Try a twist** to test the next edge case.
 
-## Two tests from my software
+## Three tests from my software
 
 - [Can a robot interrupt itself?](https://xjw041102-dev.github.io/#robot) Switch from 24 to 25 cm, then change whether the chat is waiting or already running. [Download the simulated results](robot-queue.csv) for 109 distances and both chat states.
-- [Watch Grok Bot test my planner](https://xjw041102-dev.github.io/#replay) Grok Bot entered three sample tasks in Comprehensive Plan v0.3.1 and reloaded the page. The deadlines were correct, but the titles repeated the time when the date came first. [Original recording](grok-planner.mp4) · [Independent two-input replay](planner-replay.mp4)
+- [Which day gets 2 AM?](https://xjw041102-dev.github.io/#replay) Predict where a club poster due at 02:00 lands. Compare the two lists after Grok Bot reloads the planner, then move the deadline by one minute using the [v0.3.1 parser](https://github.com/xjw041102-dev/comprehensive-plan/blob/149ddde9c692e615d52e6709c53581805c8478fe/site/quick-task.js#L74-L83). [Watch the recording](campus-night.mp4)
+- [Why does 15:00 appear twice?](https://xjw041102-dev.github.io/#budget-test) Grok Bot entered three sample tasks in Comprehensive Plan v0.3.1 and reloaded the page. The deadlines were correct, but the titles repeated the time when the date came first. [Original recording](grok-planner.mp4) · [Independent two-input replay](planner-replay.mp4)
 
 After a lab, open **Feedback** and select one point that was hard to follow. You can copy the draft and send it to the host yourself. Permission to quote it anonymously is optional.

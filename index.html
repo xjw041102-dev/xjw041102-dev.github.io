@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="description" content="Try three bilingual decision experiments by Gary Xia, an economics student building software in Hangzhou."><meta property="og:title" content="Gary Xia · Campus Lab"><meta property="og:description" content="Vote on a venue, price a notebook and test a planner. Three bilingual experiments for student teams."><meta property="og:image" content="https://xjw041102-dev.github.io/share.png"><meta property="og:type" content="website"><meta property="og:url" content="https://xjw041102-dev.github.io/"><meta name="twitter:card" content="summary_large_image"><title>Gary Xia · Economics, robotics and software</title><link rel=stylesheet href="style.css?v=2"><link rel=stylesheet href="cases.css?v=2">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="description" content="Try three bilingual decision experiments by Gary Xia, an economics student building software in Hangzhou."><meta property="og:title" content="Gary Xia · Campus Lab"><meta property="og:description" content="Vote on a venue, price a notebook and test a planner. Three bilingual experiments for student teams."><meta property="og:image" content="https://xjw041102-dev.github.io/share.png"><meta property="og:type" content="website"><meta property="og:url" content="https://xjw041102-dev.github.io/"><meta name="twitter:card" content="summary_large_image"><title>Gary Xia · Economics, robotics and software</title><link rel=stylesheet href="style.css?v=2"><link rel=stylesheet href="cases.css?v=3">
 <main><header><strong>Jiawei Xia</strong><nav><a href="#work">Software</a><a href="#replay">Grok Bot</a><a href="#robot">Robotics</a><a href="#field">Fieldwork</a><a href="#campus">Campus</a><a href="host.html#1/en">Host</a><a href="lab.html">Lab ↗</a></nav></header>
 <section class=hero><div><div class=bio><img src=gary.jpg alt="Gary Xia"><div><strong>Hi, I’m Gary.</strong><br>Economics · Hangzhou, China</div></div>
 <h1>Would you book<br>the room?</h1><p>70 students say yes. Only 40 pay. Drag the slider to find the break-even point.</p>
@@ -16,39 +16,130 @@
 <article><h3>Comprehensive Plan</h3><p>A lecture can fit inside a commute. I want to check off both without counting the time twice.</p><a href="https://github.com/xjw041102-dev/comprehensive-plan">Explore the planner ↗</a></article>
 <article><h3>YouShu Finance</h3><p>I built four views of the same financial picture, from individual transactions to a monthly budget. The demo opens with fictional data.</p><a href="https://github.com/xjw041102-dev/youshu-finance">See the ledger ↗</a></article>
 <article><h3>Relationship Notebook</h3><p>I wanted to remember what I promised someone the last time we spoke. This notebook connects a conversation with a follow-up date.</p><a href="https://github.com/xjw041102-dev/relationship-notebook">Explore the notebook ↗</a></article></div>
-<article class="white split" id="replay">
-  <div class="caseText">
-    <div class="caseIntro"><small>Grok Bot / Browser test</small>
-    <h3>Why does 15:00 appear twice?</h3>
-    <p>I asked Grok Bot to test my planner with and without the word “today,” then pick a third test. It swapped “today” for “tomorrow.”</p>
+<section id="replay" class="white" lang="en" aria-labelledby="testBrand">
+  <span class="testAnchor" id="budget-test" aria-hidden="true"></span>
+  <span class="testAnchor" id="night" aria-hidden="true"></span>
+  <div class="testsTop">
+    <small id="testBrand"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="22" height="22" x="1" y="1" rx="7" fill="#103c34"/><path d="M6 6L11 19L13 13L19 11Z" fill="#dafa83"/></svg>Grok Bot × <span data-zh="综合计划">Comprehensive Plan</span></small>
+    <div class="whichTest" role="group" aria-label="Planner tests" data-zh-label="选择实验">
+      <button type="button" id="nightTab" aria-pressed="true" aria-controls="posterCase"><i>01</i> <span data-zh="凌晨交海报">The 2 AM test</span></button>
+      <button type="button" id="budgetTab" aria-pressed="false" aria-controls="budget"><i>02</i> <span data-zh="重复的时间">15:00 twice?</span></button>
     </div>
-    <div class="zoomStrip" aria-hidden="true"><small>Task close-up</small><canvas id="taskDetail" width="326" height="128"></canvas></div>
+    <button type="button" id="testLang" lang="zh-CN">中文</button>
+  </div>
+  <article id="posterCase" class="testGrid" aria-labelledby="posterTitle">
+    <div class="challenge">
+      <h3 id="posterTitle" data-zh="凌晨两点，算哪一天？">Which day gets 2 AM?</h3>
+      <p class="posterLead" data-zh="社团海报要在明天凌晨两点前上传。我让 Grok Bot 分别试了早一分钟和晚一分钟。如果正好是 02:00，你会打开哪天的计划？">Your club’s poster is due tomorrow at 2 AM. I asked Grok Bot to test one minute on either side. Which list would you open for 02:00?</p>
+      <div class="dorm">
+        <svg class="skyline" viewBox="0 0 420 164" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#092b30"/><stop offset=".64" stop-color="#174945"/><stop offset="1" stop-color="#37645a"/></linearGradient>
+            <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#0a292d" stop-opacity="0"/><stop offset="1" stop-color="#091e22"/></linearGradient>
+            <pattern id="lit" width="30" height="28" patternUnits="userSpaceOnUse"><path fill="#30615e" d="M1 1h5v7H1zM11 1h5v7h-5zM21 1h5v7h-5zM1 15h5v7H1zM11 15h5v7h-5zM21 15h5v7h-5z"/><path fill="#eae8a7" d="M11 1h5v7h-5z"/></pattern>
+          </defs>
+          <path fill="url(#dusk)" d="M0 0h420v164H0z"/>
+          <path fill="#ddf49e" d="M83 22a17 17 0 1 0 16 26A20 20 0 0 1 83 22z"/>
+          <g fill="#e4f3ce"><circle cx="130" cy="22" r="1.1"/><circle cx="102" cy="64" r=".8"/><circle cx="26" cy="34" r="1"/><circle cx="313" cy="47" r="1.3"/><circle cx="343" cy="21" r="1"/><circle cx="377" cy="31" r=".8"/><circle cx="284" cy="60" r=".8"/><path d="M110 38h3l1-4 .8 4h3.2l-3 1-1 3-1-3zM362 46h3l1-4 1 4h3l-3 1-1 4-1-4z"/></g>
+          <path fill="#2e625b" d="M0 100Q70 60 122 87T253 89Q370 57 420 82V164H0Z"/>
+          <path fill="#24524d" d="M0 98l63-9 48 9 23-3 64 13 65-2 43-17 28-2 50 9 36-11v79H0Z"/>
+          <path fill="#092b2d" d="M0 55h42v22h27v29h25V93h15v14h35v28h122v-32h15V86l12-11 12 11v17h18V81h29v17h9V65h39V52h20v112H0Z"/>
+          <path fill="url(#lit)" d="M0 60h36v65H0zM43 82h20v42H43zM97 98h9v24h-9zM326 86h21v30h-21zM367 70h30v48h-30zM404 55h16v64h-16z"/>
+          <path fill="#e8e9ad" d="M2 86h5v7H2zM51 99h5v7h-5zM371 85h5v7h-5zM391 99h5v7h-5z"/>
+          <circle cx="293" cy="90" r="6" fill="#f4e6b4"/><path fill="none" stroke="#093235" stroke-width="1.4" d="M293 85v5l3-2"/>
+          <path fill="url(#mist)" d="M0 73h420v91H0z"/>
+        </svg>
+        <div class="skyTime"><span data-zh="明天 · 海报截止">Tomorrow · Poster due</span><strong id="nightClock">02:00</strong></div>
+        <div class="minuteLine">
+          <div><b>01:59</b><span data-zh="今天的计划">Today’s list</span></div>
+          <div><b>02:00</b><span id="missingDay">?</span></div>
+          <div><b>02:01</b><span data-zh="明天的计划">Tomorrow’s list</span></div>
+        </div>
+        <div class="nightLens" hidden><span id="nightLensLabel"></span><canvas aria-hidden="true" id="nightCrop" width="328" height="132"></canvas></div>
+      </div>
+      <div class="guess" role="group" aria-label="Your prediction" data-zh-label="预测归属">
+        <button type="button" id="pickToday" data-zh="今天的计划" aria-pressed="false">Today’s list</button>
+        <button type="button" id="pickTomorrow" data-zh="明天的计划" aria-pressed="false">Tomorrow’s list</button>
+      </div>
+      <p class="verdict" aria-live="polite" id="verdict"></p>
+      <div class="actionsTest">
+        <button type="button" id="resetNight" data-zh="重新猜 ↺">Guess again ↺</button>
+        <a data-zh="查看日期规则 ↗" href="https://github.com/xjw041102-dev/comprehensive-plan/blob/149ddde9c692e615d52e6709c53581805c8478fe/site/task-time.js#L20-L35">See the day rule ↗</a>
+        <details class="promptBox">
+          <summary data-zh="试试这条提示词">Try my prompt</summary>
+          <div><p id="testBrief"></p><button type="button" id="copyTest" data-zh="复制提示词">Copy prompt</button><span role="status" id="promptStatus"></span></div>
+        </details>
+      </div>
+    </div>
+    <figure class="nightFilm">
+      <video id="nightFilm" aria-label="Grok Bot testing three poster deadlines" data-zh-label="Grok Bot 实测三个海报截止时间" aria-describedby="nightCue" controls muted playsinline preload="metadata" src="campus-night.mp4" poster="campus-night.jpg" width="1280" height="800"></video>
+      <div class="nightMoments" role="group" aria-label="Jump to a result" data-zh-label="跳到实测画面">
+        <button type="button" data-jump="9" aria-controls="nightFilm" aria-pressed="false"><time>0:09</time><span data-zh="01:59">01:59</span></button>
+        <button type="button" data-jump="18" aria-controls="nightFilm" aria-pressed="false"><time>0:18</time><span data-zh="02:01">02:01</span></button>
+        <button type="button" data-jump="26" aria-controls="nightFilm" aria-pressed="false"><time>0:26</time><span data-zh="02:00">02:00</span></button>
+        <button type="button" data-jump="30" aria-controls="nightFilm" aria-pressed="false"><time>0:30</time><span data-zh="周三">Wed</span></button>
+        <button type="button" data-jump="34" aria-controls="nightFilm" aria-pressed="false"><time>0:34</time><span data-zh="周四">Thu</span></button>
+      </div>
+      <p aria-live="polite" id="nightCue"></p>
+      <figcaption class="fileBar"><span data-zh="Grok Bot 实测 · v0.3.1 · 37 秒">Grok Bot recording · v0.3.1 · 37 s</span><a href="campus-night.mp4" download data-zh="下载原片 ↓">Original MP4 ↓</a></figcaption>
+    </figure>
+  </article>
+  <article class="split" id="budget" hidden>
+  <div class="caseText">
+    <div class="caseIntro">
+    <h3 data-zh="为什么出现了两个 15:00？">Why does 15:00 appear twice?</h3>
+    <p data-zh="我让 Grok Bot 比较加上和去掉“今天”之后的变化，再自己设计一组对照。它把“今天”换成了“明天”。">I asked Grok Bot to test my planner with and without the word “today,” then pick a third test. It swapped “today” for “tomorrow.”</p>
+    </div>
+    <div class="zoomStrip" aria-hidden="true"><small data-zh="任务特写">Task close-up</small><canvas id="taskDetail" width="326" height="128"></canvas></div>
     <div class="finding">
-    <p>My planner set all three deadlines correctly. It finds 15:00 even after “today” or “tomorrow,” but only removes it from the title when the time comes first.</p>
+    <p data-zh="三条任务的截止时间都对。只有把时间放在句首，程序才会从标题里去掉它。写了“今天”或“明天”，标题和截止栏就会同时出现 15:00。">My planner set all three deadlines correctly. It finds 15:00 even after “today” or “tomorrow,” but only removes it from the title when the time comes first.</p>
     <details>
-      <summary>See the three inputs</summary>
+      <summary data-zh="展开三种写法">See the three inputs</summary>
       <dl>
-        <dt lang="zh-CN">今天 15:00 前提交预算</dt><dd>Today at 15:00. The title kept the date and time.</dd><dt lang="zh-CN">15:00 前提交预算</dt><dd>Today at 15:00. The title read “Submit the budget.”</dd><dt lang="zh-CN">明天 15:00 前提交预算</dt><dd>Tomorrow at 15:00. The title kept the date and time.</dd>
+        <dt lang="zh-CN">今天 15:00 前提交预算</dt><dd data-zh="今天 15:00，标题保留了日期和时间。">Today at 15:00. The title kept the date and time.</dd><dt lang="zh-CN">15:00 前提交预算</dt><dd data-zh="今天 15:00，标题只剩“提交预算”。">Today at 15:00. The title read “Submit the budget.”</dd><dt lang="zh-CN">明天 15:00 前提交预算</dt><dd data-zh="明天 15:00，标题保留了日期和时间。">Tomorrow at 15:00. The title kept the date and time.</dd>
       </dl>
     </details>
     <div class="filmLinks">
-      <a href="https://github.com/xjw041102-dev/comprehensive-plan/blob/149ddde9c692e615d52e6709c53581805c8478fe/site/task-time.js#L8-L19">See the rule ↗</a>
-      <a href="lab.html#3">Try a planner challenge →</a>
+      <a href="https://github.com/xjw041102-dev/comprehensive-plan/blob/149ddde9c692e615d52e6709c53581805c8478fe/site/task-time.js#L8-L19" data-zh="查看标题规则 ↗">See the rule ↗</a>
+      <a href="lab.html#3" data-zh="试试并行任务挑战 →">Try a planner challenge →</a>
     </div>
     </div>
   </div>
   <figure>
-    <video id="plannerFilm" controls playsinline muted preload="metadata" poster="grok-planner.jpg" src="grok-planner.mp4" width="1280" height="800" aria-label="Grok Bot testing Comprehensive Plan with three sample tasks" aria-describedby="filmLabel filmCaption"></video>
-    <div class="moments" role="group" aria-label="Pause at a test result">
-      <button type="button" data-start="2.36" data-result="6.24" data-frame="7" data-text="The first task shows 15:00 twice, once as the deadline and once in the title." aria-controls="plannerFilm" aria-pressed="false"><time>0:07</time>Today</button>
-      <button type="button" data-start="8.72" data-result="12.2" data-frame="13" data-text="Starting the task with 15:00 leaves just “Submit the budget” in the title." aria-controls="plannerFilm" aria-pressed="false"><time>0:13</time>Time first</button>
-      <button type="button" data-start="14.6" data-result="18.52" data-frame="20" data-text="The planner moves to Tuesday, December 29. The title repeats 15:00 again." aria-controls="plannerFilm" aria-pressed="false"><time>0:20</time>Tomorrow</button>
-      <button type="button" data-start="21.16" data-result="21.16" data-frame="23" data-text="Reloading returns to Monday, December 28. The two titles still differ." aria-controls="plannerFilm" aria-pressed="false"><time>0:23</time>Reload</button>
+    <video id="plannerFilm" controls playsinline muted preload="metadata" poster="grok-planner.jpg" src="grok-planner.mp4" width="1280" height="800" data-zh-label="Grok Bot 测试三种预算提交时间" aria-label="Grok Bot testing Comprehensive Plan with three sample tasks" aria-describedby="filmLabel filmCaption"></video>
+    <div class="moments" role="group" aria-label="Pause at a test result" data-zh-label="跳到实测画面">
+      <button type="button" data-start="2.36" data-result="6.24" data-frame="7" data-text="The first task shows 15:00 twice, once as the deadline and once in the title." aria-controls="plannerFilm" aria-pressed="false"><time>0:07</time><span data-zh="今天">Today</span></button>
+      <button type="button" data-start="8.72" data-result="12.2" data-frame="13" data-text="Starting the task with 15:00 leaves just “Submit the budget” in the title." aria-controls="plannerFilm" aria-pressed="false"><time>0:13</time><span data-zh="时间开头">Time first</span></button>
+      <button type="button" data-start="14.6" data-result="18.52" data-frame="20" data-text="The planner moves to Tuesday, December 29. The title repeats 15:00 again." aria-controls="plannerFilm" aria-pressed="false"><time>0:20</time><span data-zh="明天">Tomorrow</span></button>
+      <button type="button" data-start="21.16" data-result="21.16" data-frame="23" data-text="Reloading returns to Monday, December 28. The two titles still differ." aria-controls="plannerFilm" aria-pressed="false"><time>0:23</time><span data-zh="刷新">Reload</span></button>
     </div>
     <p id="filmCaption">Watch Grok Bot enter three versions of “Submit the budget by 15:00” in a blank planner.</p>
-    <figcaption id="filmLabel" class="filmBar"><span>Grok Bot · Comprehensive Plan v0.3.1 · 26 s</span><a href="grok-planner.mp4" download>Original MP4 ↓</a></figcaption>
+    <figcaption id="filmLabel" class="filmBar"><span data-zh="Grok Bot 实测 · v0.3.1 · 26 秒">Grok Bot · Comprehensive Plan v0.3.1 · 26 s</span><a href="grok-planner.mp4" download data-zh="下载原片 ↓">Original MP4 ↓</a></figcaption>
   </figure>
 </article>
+  <div class="playParser">
+    <div class="tune">
+      <div class="tuneHead">
+        <h4 id="tryHeadline" data-zh="换个时间试一试">Try a different time</h4>
+        <button type="button" id="resetParser" data-zh="还原 ↺">Reset ↺</button>
+      </div>
+      <div class="manualTime">
+        <button type="button" id="beforeMin" aria-label="One minute earlier" data-zh-label="提前一分钟">−1 <span data-zh="分">min</span></button>
+        <input id="tryTime" type="time" step="60" value="02:00" aria-label="Deadline" data-zh-label="截止时间" required>
+        <button type="button" id="afterMin" aria-label="One minute later" data-zh-label="推迟一分钟">+1 <span data-zh="分">min</span></button>
+      </div>
+      <div class="tuneSwitch">
+        <span id="tuneLabel"></span>
+        <button type="button" id="tryDateWord" aria-pressed="true"></button>
+      </div>
+    </div>
+    <div class="tuneResult" aria-live="polite" aria-atomic="true">
+      <small id="tryReadout"></small>
+      <div id="tryLine" lang="zh-CN"></div><div id="tryEnglish" lang="en"></div>
+      <dl class="parsed"><div><dt data-zh="计划页">Plan</dt><dd id="tryPlan"></dd></div><div><dt data-zh="实际截止">Due</dt><dd id="tryDue"></dd></div><div><dt data-zh="任务标题">Title</dt><dd id="tryTitle" lang="zh-CN"></dd></div></dl>
+    </div>
+  </div>
+</section>
 </section>
 <section id="robot" class="caseStudy">
   <div class="line">
@@ -103,4 +194,4 @@
 <section id=field><small>03 / In the field</small><h2>What does the system have to do?</h2><div class=split><article class=white><small>July – August 2026 · 杭州云途智控</small><h3>Robotics sales engineering support</h3><p>I compared X30, X20 and Lite3 configurations for inspection, emergency response and security. I helped coordinate suppliers for DEEP Robotics and supported a live robot dog demo at Ferrero’s annual event, working with the client in English.</p></article><article class=white><small>Since December 2026 · KPMG</small><h3>Technology consulting intern</h3><p>I built a model to estimate how many users a supply chain platform might serve at once and how much capacity to reserve for peak demand. I also mapped integrations for a B2B procurement platform.</p></article></div></section>
 <section id=campus><div class=bio><img src=gary.jpg alt="Jiawei Xia"><div><strong>Jiawei (Gary) Xia · Class of 2027</strong><p>I study economics at Zhejiang Gongshang University. I build software with AI and work on technology consulting at KPMG.</p></div></div><small>04 / Campus leadership</small><h2>How I work with a team.</h2><div class=grid><article><h3>Home robotics</h3><p>I led a national student innovation project on home robots for families with young children. I divided up the research, compared products, assessed costs and presented our proposal.</p><a href="#robot">Try my robot simulator ↑</a></article><article><h3>Challenge Cup</h3><p>I prepared the financial projections and financing plan for a project that won gold in Zhejiang’s 2026 Challenge Cup entrepreneurship competition.</p></article><article><h3>First-year support</h3><p>As an academic representative, I helped our class officers collect and relay over 20 comments and suggestions from classmates. I also helped first-year students settle in.</p></article></div>
 <div class=dark><small>Workshop idea · Hangzhou</small><h2>Two students. One decision.</h2><p>One student predicts the answer. A partner asks Grok to challenge it. Together they test the numbers, then change one assumption. A week later I’d ask what they used again.</p><p><a class="cta" href="host.html#1/en">Run a 12-minute workshop ↗</a> <a class="alt" lang="zh" href="host.html#1/zh">中文主持页 ↗</a></p><nav><a href="lab.html#1">Book a room ↗</a><a href="lab.html#2">Test a discount ↗</a><a href="lab.html#3">Catch a time bug ↗</a></nav></div></section>
-<footer>Jiawei Xia · Hangzhou<nav><a href="https://www.linkedin.com/in/jiawei-xia-498645450/">LinkedIn ↗</a><a href="https://github.com/xjw041102-dev">GitHub ↗</a></nav></footer></main><script src="portfolio.js?v=2"></script><script src="cases.js?v=2"></script></html>
+<footer>Jiawei Xia · Hangzhou<nav><a href="https://www.linkedin.com/in/jiawei-xia-498645450/">LinkedIn ↗</a><a href="https://github.com/xjw041102-dev">GitHub ↗</a></nav></footer></main><script src="portfolio.js?v=2"></script><script src="planner-031.js"></script><script src="cases.js?v=3"></script></html>

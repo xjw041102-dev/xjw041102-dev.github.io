@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-budget="600,20,8,5,70,40" data-ui="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Club budget · Campus Lab · Gary Xia</title>
+<meta name="description" content="Set your event costs and check the number of tickets you need to sell. Save a bilingual calculator for offline use.">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f8f7f1;color:#103b33;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--lime:#dafa83;--deep:#103b33}
+main{width:min(1070px,91%);margin:auto;padding-bottom:32px}
+header,.line,footer,nav{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid #cbd7cd}
+a{text-underline-offset:3px;color:inherit}
+header a{text-decoration:none;font-weight:700;letter-spacing:-.03em;font-size:19px}
+button{line-height:1.3;font-family:inherit;font-size:15px;font-weight:550;padding:11px 17px;background:none;color:inherit;border-radius:28px;border:1px solid #b2c4b6;cursor:pointer}
+button:hover{border-color:var(--deep);background:#e9f2df}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #e17c4f;outline-offset:3px}
+#save{background:var(--deep);color:white;border:none}
+h1{font:400 clamp(40px,5vw,67px)/1.06 Georgia,serif;letter-spacing:-.055em;margin:32px 0 12px}
+h1:lang(zh-CN){font:600 clamp(34px,4.5vw,52px)/1.2 system-ui}
+p{margin:0}#sub{max-width:72ch;color:#38594e;font-size:17px}
+.board{display:grid;grid-template-columns:1.05fr 1fr;gap:21px;margin:25px 0 20px;align-items:stretch}
+.box{padding:clamp(21px,2.7vw,32px);border-radius:19px;background:white;min-width:0}
+h2{margin:0;letter-spacing:-.025em;font-size:22px;font-weight:650;line-height:1.22}
+#reset{padding:8px 13px;font-size:14px}
+.inputs{margin:22px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:flex;flex-direction:column;justify-content:space-between;font-size:15px;font-weight:550;gap:6px;min-width:0}
+input,textarea{width:100%;display:block;background:#f7f8f3;font:inherit;border:1px solid #ced9cf;color:var(--deep);border-radius:10px;padding:12px;min-width:0}
+input{font-size:20px;font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border:2px solid #bb553a}
+small{font-size:14px;color:#4d6d62;display:block}
+#alert{color:#a5311b;font-size:14px;font-weight:500;margin-top:12px}
+.results{font-variant-numeric:tabular-nums;background:var(--deep);color:white;display:flex;flex-direction:column}
+.results h2{color:#d6e3d8;font-size:17px}
+#balance{font-size:clamp(40px,4.2vw,58px);font-weight:620;letter-spacing:-.04em;line-height:1.34;overflow-wrap:anywhere;color:var(--lime);margin-bottom:2px}
+#decision{color:#eef5ed;min-height:3em}
+#bars{margin-top:auto}
+dl{margin:15px 0;line-height:1.55}
+dl>div{padding:8px 0;border-bottom:1px solid #ffffff30;display:flex;justify-content:space-between;gap:8px;font-size:15px}
+dd{margin:0;font-weight:650}
+dt{color:#c8e3d4}
+#compare{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:8px}
+#compare button{background:#214d43;border:1px solid #608679;padding:12px 14px;color:white;border-radius:12px;text-align:left;line-height:1.22;overflow-wrap:anywhere}
+#compare button:hover,#compare button[aria-pressed=true]{border-color:var(--lime);background:#315a44}
+#compare strong{font-size:22px;display:block;letter-spacing:-.02em;margin-top:6px}
+#compare strong.negative{color:#ffbe98}
+#compare strong.positive{color:var(--lime)}
+#check{font-size:14px;color:#dceade}
+details{border:1px solid #cbd7cd;border-radius:14px;padding:17px 23px}
+summary{font-weight:600;cursor:pointer}
+textarea{margin:12px 0;min-height:7em;background:white;font-size:16px}
+nav{justify-content:flex-start;gap:17px}
+#copy{background:var(--deep);color:white}
+#copyStatus,#saved{font-size:14px}
+#saved{text-align:right;margin-top:8px}
+#saved:empty{margin:0}
+footer{font-size:14px;color:#48675a;margin-top:18px}
+@media(max-width:790px){main{max-width:600px}.board{grid-template-columns:1fr;gap:12px}.inputs{gap:12px;margin:15px 0}.results{grid-row:2}header{padding:14px 0;gap:8px}h1{margin-top:22px}#sub{font-size:16px}.board{margin-top:16px}label{font-size:14px}input{padding:9px;font-size:18px}.box{padding:18px 20px}#decision{min-height:0}textarea{min-height:13em}button,#reset{font-size:13px;padding:10px 12px}header a{font-size:16px}}
+@media(max-width:390px){.inputs{gap:10px}.box{padding:16px}#compare{gap:8px}#compare button{padding:10px;font-size:13px}#compare strong{font-size:19px}header a{flex:1 0 100%}label{font-size:13px}dl>div{font-size:14px}}
+@media print{button:not(#compare button),details,footer,#saved{display:none!important}.board{grid-template-columns:1fr 1fr}.box,.results *,#compare button{color:black!important;background:white!important}}
+</style>
+</head>
+<body><main>
+<header><a id="back" href="https://xjw041102-dev.github.io/#campus">← Campus Lab</a><div class="line"><button id="lang">中文</button><button id="save">Save offline copy ↓</button></div></header>
+<div id="saved" role="status"></div>
+<h1 id="heading">Can we afford the room?</h1>
+<p id="sub"></p>
+<div class="board">
+  <section class="box">
+    <div class="line"><h2 id="assumptions">Your event</h2><button id="reset">Reset ↺</button></div>
+    <div class="inputs">
+      <label><span id="roomLabel"></span><input type="number" required min="0" max="1000000" step="0.01" inputmode="decimal" id="room"></label>
+      <label><span id="priceLabel"></span><input type="number" required min="0" max="1000000" step="0.01" inputmode="decimal" id="price"></label>
+      <label><span id="mealLabel"></span><input type="number" required min="0" max="1000000" step="0.01" inputmode="decimal" id="meal"></label>
+      <label><span id="crewLabel"></span><input type="number" required min="0" max="100000" step="1" inputmode="numeric" id="crew"></label>
+      <label><span id="capLabel"></span><input type="number" required min="1" max="100000" step="1" inputmode="numeric" id="cap"></label>
+      <label><span id="soldLabel"></span><input type="number" required min="0" max="100000" step="1" inputmode="numeric" id="sold"></label>
+    </div>
+    <small id="terms"></small>
+    <p id="alert" role="alert"></p>
+  </section>
+  <section class="box results" aria-live="polite" aria-atomic="true">
+    <h2 id="resultTitle"></h2><strong id="balance"></strong>
+    <p id="decision"></p>
+    <div id="bars">
+      <dl><div><dt id="fixedLabel"></dt><dd id="fixed"></dd></div><div><dt id="eachLabel"></dt><dd id="each"></dd></div><div><dt id="limitLabel"></dt><dd id="limit"></dd></div><div><dt id="minLabel"></dt><dd id="min"></dd></div></dl>
+      <div id="check"></div><div id="compare"></div>
+    </div>
+  </section>
+</div>
+<details id="verify"><summary id="ask">Check with Grok</summary>
+  <textarea id="prompt" aria-label="Grok prompt" readonly></textarea>
+  <nav><button id="copy"></button><a id="grok" target="_blank" rel="noopener" href="https://grok.com/">Open Grok ↗</a><span id="copyStatus" role="status"></span></nav>
+</details>
+<footer><span id="local"></span><span>Campus Lab &nbsp; / &nbsp; Gary Xia</span></footer>
+</main>
+<script>
+'use strict'
+const by=id=>document.getElementById(id)
+const html=document.documentElement
+const fields=['room','price','meal','crew','cap','sold'].map(by)
+const seed=html.dataset.budget.split(',').map(Number)
+let zh=html.dataset.ui==='zh'
+const [locale,example]=location.hash.slice(1).split('/')
+if(['zh','en'].includes(locale))zh=locale==='zh'
+if(example){
+  const parts=example.split(',')
+  if(parts.length===6&&parts.every((s,j)=>/^\d{1,7}$/.test(s)&&Number(s)>=+fields[j].min&&Number(s)<=+fields[j].max))seed.splice(0,6,...parts.map(Number))
+}
+const say=(en,cn)=>zh?cn:en
+const put=(id,en,cn)=>by(id).textContent=say(en,cn)
+const num=n=>Number((n/100).toFixed(2)).toLocaleString('en-US',{maximumFractionDigits:2})
+const money=n=>(n<0?'−':'')+'¥'+num(Math.abs(n))
+const signed=n=>(n>0?'+':'')+money(n)
+const seats=n=>say(n.toLocaleString('en-US')+(n===1?' ticket':' tickets'),n.toLocaleString('en-US')+' 张票')
+const values=()=>fields.map(el=>el.valueAsNumber)
+function reset(){
+  fields.forEach((el,j)=>el.value=seed[j])
+  render()
+}
+function translate(){
+  html.lang=zh?'zh-CN':'en'
+  if(location.protocol!=='file:')by('back').href='index.html#campus'
+  by('lang').lang=zh?'en':'zh-CN'
+  document.title=say('Club budget','社团预算')+' · Campus Lab · Gary Xia'
+  put('back','← Campus Lab','← 校园实验室')
+  put('lang','中文','English')
+  put('save','Save offline copy ↓','保存离线版 ↓')
+  put('heading','Can we afford the room?','这间场地，订得起吗？')
+  put('sub','Find the smallest crowd that covers your costs. Then check whether everyone fits, including the volunteers.','算出最少要卖几张票，再看看场地能不能坐下观众和志愿者。')
+  put('assumptions','Your event','活动预算')
+  put('reset','Reset ↺','还原 ↺')
+  put('roomLabel','Room fee (¥)','场地费（元）')
+  put('priceLabel','Ticket price (¥)','票价（元）')
+  put('mealLabel','Meal per person (¥)','每人餐费（元）')
+  put('crewLabel','Volunteers','志愿者人数')
+  put('capLabel','Total seats','总座位数')
+  put('soldLabel','Paid tickets','付费票数')
+  put('terms','Each volunteer takes one seat and gets one meal without buying a ticket. Each ticket includes one meal.','每位志愿者占一个座位，免费领取一份餐食。每张付费票也含一份餐食。')
+  put('fixedLabel','Room + volunteer meals','场地费与志愿者餐费')
+  put('eachLabel','Ticket minus meal','每张票扣除餐费')
+  put('limitLabel','Seats for paying guests','可售票数')
+  put('minLabel','Tickets to cover costs','回本所需票数')
+  put('ask','Check your numbers with Grok','请 Grok 独立验算')
+  put('grok','Open Grok ↗','打开 Grok ↗')
+  put('copy','Copy prompt','复制问题')
+  put('local','Figures stay on this device. The offline file includes your numbers.','数据保留在本机。离线文件包含当前数字。')
+  by('prompt').setAttribute('aria-label',say('Grok prompt','验算提示词'))
+  render()
+}
+function render(refocus=false){
+  const invalid=fields.filter(el=>!el.validity.valid||!Number.isFinite(el.valueAsNumber))
+  fields.forEach(el=>el.setAttribute('aria-invalid',String(invalid.includes(el))))
+  by('saved').textContent=by('alert').textContent=by('copyStatus').textContent=''
+  by('compare').replaceChildren()
+  by('verify').hidden=by('save').disabled=by('bars').hidden=invalid.length>0
+  put('resultTitle','Projected balance','预计结余')
+  if(invalid.length){
+    by('balance').textContent='—'
+    by('prompt').value=''
+    const el=invalid[0],name=by(el.id+'Label').textContent
+    put('alert',name+' must be '+(el.step==='1'?'a whole number':'a number with up to two decimals')+' from '+el.min+' to '+el.max+'.',name+'请填写 '+el.min+' 至 '+el.max+' 的'+(el.step==='1'?'整数。':'金额，最多两位小数。'))
+    put('decision','Check the highlighted fields.','请核对标出的数字。')
+    return
+  }
+  const [fee,price,cost,crew,cap,sold]=values().map((v,j)=>j<3?Math.round(v*100):v)
+  const fixed=fee+crew*cost, margin=price-cost,limit=cap-crew
+  const minimum=fixed===0?0:margin>0?Math.ceil(fixed/margin):null
+  const net=t=>margin*t-fixed
+  const shortage=sold-limit
+  const sum=net(sold)
+  const out=by('balance')
+  out.textContent=signed(sum)
+  out.style.color=sum<0?'#ffbe98':'#dafa83'
+  if(shortage>0){
+    put('resultTitle','Over capacity · projected balance','超出容量 · 账面结余')
+    put('decision','You need '+(sold+crew)+' seats. The room is short by '+shortage+'. Choose a larger room or reduce the headcount.','需要 '+(sold+crew)+' 个座位，场地还差 '+shortage+' 个，请扩大场地或减少人数。')
+  } else if(margin<0||minimum===null){
+    put('decision',margin<0?'Every paid guest costs more than the ticket brings in. Change the price or meal cost.':'Tickets pay for meals only. Even a full room leaves '+money(fixed)+' uncovered.',margin<0?'票价低于餐费，多卖一张就多亏一份差额。请调整票价或餐费。':'票价只够餐费，满场仍差 '+money(fixed)+'。')
+  } else if(minimum>limit){
+    put('decision','A full room still loses '+money(-net(limit))+'. You need '+(minimum+crew)+' seats to cover costs, including volunteers.','满座仍亏 '+money(-net(limit))+'。要回本，含志愿者在内至少需要 '+(minimum+crew)+' 个座位。')
+  } else if(sum<0){
+    put('decision','Sell '+(minimum-sold)+' more to cover costs. At that point, '+(minimum+crew)+' of '+cap+' seats will be taken.','再卖 '+(minimum-sold)+' 张票即可回本，届时将使用 '+(minimum+crew)+' / '+cap+' 个座位。')
+  } else {
+    put('decision',(sum===0?'You break even. ':'Costs covered. ')+(sold+crew)+' of '+cap+' seats are taken, including volunteers.',(sum===0?'刚好回本。':'已覆盖成本。')+'含志愿者共占 '+(sold+crew)+' / '+cap+' 个座位。')
+  }
+  by('fixed').textContent=money(fixed)
+  by('each').textContent=money(margin)
+  by('limit').textContent=Math.max(0,limit).toLocaleString('en-US')
+  by('min').textContent=minimum===null?say('No solution','无解'):minimum.toLocaleString('en-US')
+  const feasible=minimum!==null&&minimum<=limit&&minimum>0
+  const cases=feasible?[minimum-1,minimum]:[0,limit]
+  put('check',limit<=0?'':feasible?'Try one ticket less.':'Try an empty or full house.',limit<=0?'':feasible?'试试少卖一张。':'对比零售票和满座。')
+  if(limit>0)for(const count of cases){
+    const b=document.createElement('button'),amount=document.createElement('strong')
+    amount.className=net(count)<0?'negative':'positive'
+    amount.textContent=signed(net(count))
+    b.append(seats(count),amount)
+    b.setAttribute('aria-pressed',String(sold===count))
+    b.onclick=()=>{by('sold').value=count;render(true)}
+    by('compare').append(b)
+    if(refocus&&sold===count)b.focus({preventScroll:true})
+  }
+  by('prompt').value=say('Check a club event budget. The room costs '+money(fee)+' and seats '+cap+' people total. Tickets cost '+money(price)+'. Each paying guest and each of '+crew+' nonpaying volunteers takes a seat and gets a '+money(cost)+' meal. With '+sold+' paid tickets, find the balance and check capacity. How many paid tickets would cover costs? Test one fewer if possible. If the plan cannot work, explain which constraint fails.',
+    '请验算社团预算。场地费 '+money(fee)+'，共 '+cap+' 个座位，票价 '+money(price)+'。每位付费观众和每位志愿者均占一座，餐费每人 '+money(cost)+'。志愿者 '+crew+' 人，不买票。预计卖 '+sold+' 张，计算结余并检查座位。最低卖多少张能回本？如可行，请少卖一张验算。若不可行，请指出原因。')
+}
+fields.forEach(el=>el.oninput=()=>render())
+by('reset').onclick=reset
+by('lang').onclick=()=>{
+  zh=!zh
+  if(location.protocol!=='file:')history.replaceState(null,'',(zh?'#zh':'#en')+(example?'/'+seed.join(','):''))
+  translate()
+}
+by('copy').onclick=async()=>{
+  const draft=by('prompt').value
+  try{
+    await navigator.clipboard.writeText(draft)
+    if(by('prompt').value===draft)put('copyStatus','Copied','已复制')
+  }catch{
+    by('prompt').select()
+    put('copyStatus','Select Copy to use this prompt.','已选中，请手动复制。')
+  }
+}
+by('save').onclick=()=>{
+  if(by('save').disabled)return
+  const doc=html.cloneNode(true)
+  doc.dataset.budget=values().join(',')
+  doc.dataset.ui=zh?'zh':'en'
+  doc.querySelector('#back').href='https://xjw041102-dev.github.io/#campus'
+  doc.querySelector('#saved').textContent=doc.querySelector('#copyStatus').textContent=''
+  doc.querySelector('details').open=false
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob(['<!doctype html>\n',doc.outerHTML],{type:'text/html;charset=utf-8'}))
+  link.download='Campus-Lab-Budget.html'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+  put('saved','Open Campus-Lab-Budget.html to use these numbers offline.','打开 Campus-Lab-Budget.html 即可离线使用这组数字。')
+}
+reset()
+translate()
+</script>
+</body>
+</html>

@@ -127,6 +127,12 @@ function render(){
   if(step===1)content.innerHTML='<div class="task">'+item.brief[lang]+'</div><div class="note">'+tr('One partner copies the prompt from the lab. The other checks the numbers by hand.','一人从实验页复制问题给 Grok，另一人独立手算。')+'</div>';
   if(step===2)content.innerHTML='<div class="proof">'+item.proof.map((s,k)=>'<div>'+s[lang]+'<strong>'+item.results[k][lang]+'</strong></div>').join('')+'</div><div class="note">'+tr('Which assumption accounted for the difference?','你们的结果相差在哪里？')+'</div>';
   if(step===3)content.innerHTML='<details class="task"><summary>'+tr('Reveal the answer','展开答案')+'</summary><p>'+item.solution[lang]+'</p></details><div class="note">'+tr('Swap roles. Which number would your own team change first?','交换角色。带回你们的团队，最想先改哪个数字？')+'</div>';
+  if(step===3&&topic===0){
+    const a=document.createElement('a')
+    a.href='ticket.html#'+loc()
+    a.textContent=tr('Use the budget with your own club ↗','用自己的社团预算再算一遍 ↗')
+    content.append(a)
+  }
   get('prev').disabled=step===0;
   get('prev').setAttribute('aria-label',tr('Previous step','上一步'));
   get('reset').setAttribute('aria-label',tr('Reset timer','计时复位'));

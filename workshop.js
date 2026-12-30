@@ -11,6 +11,9 @@ function challengeURL(){
  return 'https://xjw041102-dev.github.io/lab.html#'+(i+1)+'/'+v.join(',')+'/'+t('en','zh')
 }
 function refreshWorkshop(){
+ $('myBudget').hidden=i!==0
+ put('myBudget',t('Set your ticket price and check room capacity ↗','定票价、检查座位是否足够 ↗'))
+ $('myBudget').href='ticket.html#'+t('en','zh')+'/'+[v[1],20,8,v[2],70,v[0]].join(',')
  if(typeof refreshFeedback === "function")refreshFeedback()
  put('host',t('Host a workshop ↗','主持工作坊 ↗'))
  $('host').href='host.html#'+(i+1)+'/'+t('en','zh')

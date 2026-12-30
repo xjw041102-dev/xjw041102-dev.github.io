@@ -2,7 +2,9 @@
 
 [Open my portfolio](https://xjw041102-dev.github.io/) · [LinkedIn](https://www.linkedin.com/in/jiawei-xia-498645450/)
 
-I study economics at Zhejiang Gongshang University. I built three bilingual experiments for students to test a decision with a partner.
+I study economics at Zhejiang Gongshang University. I built three bilingual experiments where students can make a prediction, challenge Grok and check the numbers with a partner.
+
+[See my proposed workshops in Hangzhou](https://xjw041102-dev.github.io/#campus) · [Watch Grok Bot test my planner](https://xjw041102-dev.github.io/#retest)
 
 | Try it | Change one thing | Check the boundary |
 | --- | --- | --- |
@@ -17,6 +19,10 @@ To run offline, download this repository and open index.html.
 ## [Run a 12-minute workshop](https://xjw041102-dev.github.io/host.html#1/en) · [中文主持页](https://xjw041102-dev.github.io/host.html#1/zh)
 
 Project the host page and ask students to vote by show of hands. The QR code opens the matching challenge on their phones. Tally by hand, ask Grok for a prediction, show the calculation and change one assumption. The host can print a worksheet or download the vote totals as a CSV. The poll has no server and collects no names.
+
+## [Take the calculator home](https://xjw041102-dev.github.io/ticket.html) · [中文社团预算](https://xjw041102-dev.github.io/ticket.html#zh)
+
+Set a room fee, ticket price, meal cost and seat limit. A budget that works at 54 paid tickets needs at least 59 seats if five volunteers join. Try 58 seats and check what happens. **Save offline copy** keeps your numbers in a single HTML file you can open again.
 
 ## Run a two-person round
 

@@ -415,6 +415,27 @@
   for(const [n,b] of [find('firstRun'),find('repeatRun')].entries()){
     b.onclick=()=>{chooseRun(n);renderLang();remember()}
   }
+if(['#retest','#budget-test','#replay','#night'].includes(location.hash.replace(/-zh$/,'')))find('caseByline').hidden=false
+  window.addEventListener('hashchange',()=>{
+    if(!['#retest','#budget-test','#replay','#night'].includes(location.hash.replace(/-zh$/,'')))clip.pause()
+  })
+  find('watch').addEventListener('click',event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+    event.preventDefault()
+    if(location.hash!=='#retest')history.pushState(null,'','#retest')
+    route()
+    find('resetNight').click()
+    const watch=()=>{
+      if(!budget&&run===1&&location.hash==='#retest'){
+        clip.play().catch(()=>{})
+        clip.focus({preventScroll:true})
+        clip.scrollIntoView({block:'center'})
+      }
+    }
+    clip.scrollIntoView({block:'center'})
+    if(clip.readyState>=1)watch()
+    else clip.addEventListener('loadedmetadata',watch,{once:true})
+  })
   window.addEventListener('hashchange',route)
   show(false)
   renderLang()

@@ -1,21 +1,102 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="description" content="Try three bilingual decision experiments by Gary Xia, an economics student building software in Hangzhou."><meta property="og:title" content="Gary Xia · Campus Lab"><meta property="og:description" content="Vote on a venue, price a notebook and test a planner. Three bilingual experiments for student teams."><meta property="og:image" content="https://xjw041102-dev.github.io/share.png"><meta property="og:type" content="website"><meta property="og:url" content="https://xjw041102-dev.github.io/"><meta name="twitter:card" content="summary_large_image"><title>Gary Xia · Economics, robotics and software</title><link rel=stylesheet href="style.css?v=2"><link rel=stylesheet href="cases.css?v=4">
-<main><header><strong>Jiawei Xia</strong><nav><a href="#work">Software</a><a href="#replay">Grok Bot</a><a href="#robot">Robotics</a><a href="#field">Fieldwork</a><a href="#campus">Campus</a><a href="host.html#1/en">Host</a><a href="lab.html">Lab ↗</a></nav></header>
-<section class=hero><div><div class=bio><img src=gary.jpg alt="Gary Xia"><div><strong>Hi, I’m Gary.</strong><br>Economics · Hangzhou, China</div></div>
-<h1>Would you book<br>the room?</h1><p>70 students say yes. Only 40 pay. Drag the slider to find the break-even point.</p>
-<a id=continueLab class=cta href="lab.html#1">Take this to the lab ↗</a> <a class=alt href="#campus">About me ↓</a></div>
-<div class="dark room"><div class=line><small>Live budget · ¥600 room</small><button id=restore>Reset ↺</button></div>
-<div class=stage>STAGE</div><div id=seats aria-hidden=true></div>
-<div class=line><label for=sold>Paid seats</label><strong id=count></strong></div><input type=range min=0 max=70 value=40 id=sold>
-<div class=line><label><input type=checkbox id=crew> Feed 5 volunteers</label><small>¥8 each</small></div>
-<div class=line aria-live=polite><strong id=balance></strong><span id=need></span></div>
-<div id=rule>¥20 per ticket · ¥8 per person</div></div></section>
-<div class="grid scenes"><a href="lab.html#1"><small>01　/　Economics</small>Book a venue ↗</a><a href="lab.html#2"><small>02　/　Pricing</small>Test a discount ↗</a><a href="lab.html#3"><small>03　/　Software</small>Catch a time bug ↗</a></div>
-<section id=work><small>02 / Software projects</small><h2>Tools I wanted for myself.</h2>
-<div class="white preview"><small>Interactive examples · Fictional data</small><div id=modes><button>Planner</button><button>Finance</button><button>Contacts</button></div>
-<div class=split><div><h3 id=case></h3><p id=story></p><label for=param id=label></label><input id=param type=range></div><div aria-live=polite><h3 id=measure></h3><div id=gauge></div><div id=reason></div><a id=code>See the source ↗</a></div></div></div><div class=grid>
-<article><h3>Comprehensive Plan</h3><p>A lecture can fit inside a commute. I want to check off both without counting the time twice.</p><a href="https://github.com/xjw041102-dev/comprehensive-plan/tree/149ddde9c692e615d52e6709c53581805c8478fe">Explore v0.3.1 ↗</a></article>
-<article><h3>YouShu Finance</h3><p>I built four views of the same financial picture, from individual transactions to a monthly budget. The demo opens with fictional data.</p><a href="https://github.com/xjw041102-dev/youshu-finance">See the ledger ↗</a></article>
-<article><h3>Relationship Notebook</h3><p>I wanted to remember what I promised someone the last time we spoke. This notebook connects a conversation with a follow-up date.</p><a href="https://github.com/xjw041102-dev/relationship-notebook">Explore the notebook ↗</a></article></div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gary Xia · Campus Lab, Grok Bot &amp; Robotics</title>
+<meta name="description" content="I’m Jiawei (Gary) Xia, an economics student at Zhejiang Gongshang University. Try my three bilingual labs, watch Grok Bot test my planner and run a workshop.">
+<meta property="og:title" content="Gary Xia · Would you book the room?">
+<meta property="og:description" content="A student club, a ¥600 room and five extra meals. Cast your vote in the first of three bilingual Grok challenges.">
+<meta property="og:image" content="https://xjw041102-dev.github.io/share.png?v=2">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Gary Xia and an interactive seating plan for a campus event">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xjw041102-dev.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="cases.css?v=4">
+<link rel="stylesheet" href="campus.css?v=1">
+</head>
+<body>
+<main id="home">
+<header class="mast">
+  <a class="mastName" href="#home"><img width="34" height="34" alt="" src="mark.svg"> Gary Xia</a>
+  <nav aria-label="Portfolio">
+    <a href="#campus">Campus Lab</a><a href="#replay">Grok Bot</a><a href="#robot">Robotics</a><a href="#work">Software</a><a href="#field">Experience</a>
+  </nav>
+  <div class="contact"><a href="https://www.linkedin.com/in/jiawei-xia-498645450/">LinkedIn ↗</a><a href="https://github.com/xjw041102-dev">GitHub ↗</a></div>
+</header>
+<section class="opening" aria-labelledby="hook">
+  <div class="intro">
+    <div class="who">
+      <img width="108" height="120" src="gary.jpg?v=2" fetchpriority="high" alt="Jiawei Xia">
+      <div>
+        <strong>Hi, I’m Jiawei (Gary) Xia.</strong>
+        <span>Economics · Zhejiang Gongshang University</span>
+        <span>Hangzhou, China &nbsp; / &nbsp; Class of 2027</span>
+      </div>
+    </div>
+    <h1 id="hook">Would you book<br>the <em>room?<svg viewBox="0 0 241 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 Q88 -2 236 7" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></em></h1>
+    <p class="prologue">I prepared the financial projections for a team that won gold in Zhejiang’s Challenge Cup. Here’s the first of three bilingual labs I built to help classmates test Grok’s math.</p>
+    <div class="vote">
+      <p id="ballot">70 sign up. Only 40 pay. Each ¥20 ticket includes an ¥8 meal. How many tickets do we need to cover a ¥600 room and five extra meals for volunteers?</p>
+      <div role="group" aria-labelledby="ballot" class="options">
+        <button data-vote="50" aria-pressed="false">50 <span>tickets</span></button>
+        <button data-vote="53" aria-pressed="false">53 <span>tickets</span></button>
+        <button data-vote="54" aria-pressed="false">54 <span>tickets</span></button>
+      </div>
+      <div id="explainVote" role="status"></div>
+      <a id="afterVote" href="lab.html#1/40,600,0/en" hidden>Check your answer with Grok ↗</a>
+    </div>
+    <div class="heroLinks"><a href="#campus" class="leadAction">See the workshop <span>↓</span></a>
+      <a href="#retest" id="watch"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="8" stroke="currentColor" stroke-width="1.35"/><path d="M7 5.5V12.5L12.5 9Z" fill="currentColor"/></svg>Watch Grok Bot <span>34s</span></a>
+    </div>
+  </div>
+  <div class="ticket" role="group" aria-label="Interactive ticket budget">
+    <div class="stubTop">
+      <div><span class="eyebrow">Campus Lab &nbsp; / &nbsp; 01</span><strong>Club night</strong></div>
+      <button id="restore">Reset ↺</button>
+    </div>
+    <div class="prices"><span>Room <b>¥600</b></span><span>Ticket <b>¥20</b></span><span>Meal <b>¥8</b></span></div>
+    <div class="stageLine"><span>Stage</span></div>
+    <div id="seats" aria-hidden="true"></div>
+    <div class="seatLine"><label for="sold">Paid tickets</label><strong id="count">40 / 70</strong></div>
+    <input type="range" value="40" min="0" max="70" id="sold" aria-describedby="rule">
+    <label class="meal"><input type="checkbox" id="crew"><span>Add 5 volunteer meals</span><b>+¥40</b></label>
+    <div class="perforation" aria-hidden="true"></div>
+    <div class="stub" aria-live="polite" aria-atomic="true">
+      <div><span class="eyebrow" id="basis">Base case</span><strong id="balance">−¥120</strong></div>
+      <div class="stubRight"><strong id="need">10 more to cover costs</strong><span id="rule">40 × ¥12 − ¥600</span></div>
+    </div>
+  </div>
+</section>
+<section id="campus" class="program">
+  <div class="sectionHead"><small>Campus Lab &nbsp; / &nbsp; Workshop proposal</small><button id="programLang" type="button" lang="zh-CN">中文</button></div>
+  <div class="programIntro">
+    <h2 id="labTitle">A lunch break at ZJSU.</h2>
+    <p id="labIntro">I’ve mentored first-year students and led a student robotics project. I’d invite both groups to Jinshagang Dining Hall. Come solo, pair up and bring one question from your club.</p>
+  </div>
+  <div class="plans">
+    <div class="choices" role="group" aria-label="Workshop scenarios">
+      <button aria-pressed="true" aria-controls="schedule" data-plan="0"><span>01</span><span>Book a venue</span><i>→</i></button>
+      <button aria-pressed="false" aria-controls="schedule" data-plan="1"><span>02</span><span>Test a discount</span><i>→</i></button>
+      <button aria-pressed="false" aria-controls="schedule" data-plan="2"><span>03</span><span>Catch a time bug</span><i>→</i></button>
+    </div>
+    <div id="schedule" aria-live="polite">
+      <div class="session"><small id="tool"></small><span id="size"></span></div>
+      <h3 id="mission"></h3><p id="sessionPlan"></p>
+      <div class="entryLinks"><a class="leadAction" id="present" href="host.html#1/en">Host the 12-minute round ↗</a>
+        <a id="student" href="lab.html#1">Student view ↗</a></div>
+      <details id="runSheet"><summary id="seePlan">Full session plan</summary><dl id="steps"></dl><div class="toolPrompt"><label id="promptName" for="startHere"></label><textarea id="startHere" rows="4" readonly></textarea><button id="copyStart"></button><span id="copied" role="status"></span></div></details>
+    </div>
+  </div>
+  <div class="takeaway"><span class="takeIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h16v20l-4-2-4 2-4-2-4 2ZM8 8h8m-8 4h3m2 0h3m-8 4h8"/></svg></span>
+    <div><h3 id="takeTitle">Take the calculator back to your club.</h3><p id="takeBody">Set your own costs and seat limit. Save a copy that works offline.</p></div>
+    <a class="jump" href="ticket.html" id="takeLink">Open club budget ↗</a>
+  </div>
+  <div class="moreLab"><a id="continueLab" href="lab.html#1">Continue with my ticket numbers ↗</a><span id="nextWeek">One week later, I’d ask which tool students actually reused and where Grok lost them.</span></div>
+</section>
 <section id="replay" class="white" lang="en" aria-labelledby="testBrand">
   <span class="testAnchor" id="budget-test" aria-hidden="true"></span>
   <span class="testAnchor" id="retest" aria-hidden="true"></span>
@@ -23,6 +104,7 @@
   <span class="testAnchor" id="replay-zh" aria-hidden="true"></span>
   <span class="testAnchor" id="budget-test-zh" aria-hidden="true"></span>
   <span class="testAnchor" id="night" aria-hidden="true"></span>
+  <div id="caseByline" hidden><a href="#home"><img width="32" height="32" src="gary.jpg?v=2" alt=""> Gary Xia <span>↑</span></a><a href="#campus" data-zh="工作坊方案 ↑">Campus Lab ↑</a></div>
   <div class="testsTop">
     <small id="testBrand"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="22" height="22" x="1" y="1" rx="7" fill="#103c34"/><path d="M6 6L11 19L13 13L19 11Z" fill="#dafa83"/></svg>Grok Bot × <span data-zh="综合计划">Comprehensive Plan</span></small>
     <div class="whichTest" role="group" aria-label="Planner tests" data-zh-label="选择实验">
@@ -100,6 +182,7 @@
       <p aria-live="polite" id="nightCue"></p>
       <figcaption class="fileBar"><span id="runLabel"></span><a id="filmDownload" href="campus-night.mp4" download data-zh="下载原片 ↓">Original MP4 ↓</a></figcaption>
         </figure>
+    <div class="botIdea"><strong data-zh="我想给 Grok Bot 提的建议">What I’d ask the Grok Bot team for</strong><p data-zh="两次录屏里，02:00 这条任务分别在第 26 秒和第 24 秒保存。我给每条结果加了跳转。要是 Bot 的报告也能直接跳到对应画面，同学就能马上核对它说的那一步。">The 2 AM task appears at 0:26 in the first recording and 0:24 in the second. I linked each result to its moment in both videos. I’d love those links in Bot’s own reports so a teammate could check a finding in one click.</p></div>
   </article>
   <article class="split" id="budget" hidden>
   <div class="caseText">
@@ -165,7 +248,6 @@
     </div>
   </div>
 </section>
-</section>
 <section id="robot" class="caseStudy">
   <div class="line">
     <small id="robotTag">Personal project / Companion robot simulator</small>
@@ -216,7 +298,34 @@
   </div>
   <div class="line dataRow"><span id="context">Software simulation · Each alert is a log entry.</span><a id="csvLink" download href="robot-queue.csv">218 test cases ↓ CSV</a></div>
 </section>
-<section id=field><small>03 / In the field</small><h2>What does the system have to do?</h2><div class=split><article class=white><small>July – August 2026 · 杭州云途智控</small><h3>Robotics sales engineering support</h3><p>I compared X30, X20 and Lite3 configurations for inspection, emergency response and security. I helped coordinate suppliers for DEEP Robotics and supported a live robot dog demo at Ferrero’s annual event, working with the client in English.</p></article><article class=white><small>Since December 2026 · KPMG</small><h3>Technology consulting intern</h3><p>I built a model to estimate how many users a supply chain platform might serve at once and how much capacity to reserve for peak demand. I also mapped integrations for a B2B procurement platform.</p></article></div></section>
-<section id=campus><div class=bio><img src=gary.jpg alt="Jiawei Xia"><div><strong>Jiawei (Gary) Xia · Class of 2027</strong><p>I study economics at Zhejiang Gongshang University. I build software with AI and work on technology consulting at KPMG.</p></div></div><small>04 / Campus leadership</small><h2>How I work with a team.</h2><div class=grid><article><h3>Home robotics</h3><p>I led a national student innovation project on home robots for families with young children. I divided up the research, compared products, assessed costs and presented our proposal.</p><a href="#robot">Try my robot simulator ↑</a></article><article><h3>Challenge Cup</h3><p>I prepared the financial projections and financing plan for a project that won gold in Zhejiang’s 2026 Challenge Cup entrepreneurship competition.</p></article><article><h3>First-year support</h3><p>As an academic representative, I helped our class officers collect and relay over 20 comments and suggestions from classmates. I also helped first-year students settle in.</p></article></div>
-<div class=dark><small>Workshop idea · Hangzhou</small><h2>Two students. One decision.</h2><p>One student predicts the answer. A partner asks Grok to challenge it. Together they test the numbers, then change one assumption. A week later I’d ask what they used again.</p><p><a class="cta" href="host.html#1/en">Run a 12-minute workshop ↗</a> <a class="alt" lang="zh" href="host.html#1/zh">中文主持页 ↗</a></p><nav><a href="lab.html#1">Book a room ↗</a><a href="lab.html#2">Test a discount ↗</a><a href="lab.html#3">Catch a time bug ↗</a></nav></div></section>
-<footer>Jiawei Xia · Hangzhou<nav><a href="https://www.linkedin.com/in/jiawei-xia-498645450/">LinkedIn ↗</a><a href="https://github.com/xjw041102-dev">GitHub ↗</a></nav></footer></main><script src="portfolio.js?v=3"></script><script src="planner-031.js"></script><script src="cases.js?v=4"></script></html>
+
+<section id=work><small>Personal software</small><h2>Tools I wanted for myself.</h2>
+<div class="white preview"><small>Interactive demos · Sample data</small><div id=modes><button>Planner</button><button>Finance</button><button>Contacts</button></div>
+<div class=split><div><h3 id=case></h3><p id=story></p><label for=param id=label></label><input id=param type=range></div><div aria-live=polite><h3 id=measure></h3><div id=gauge></div><div id=reason></div><a id=code>See the source ↗</a></div></div></div><div class=grid>
+<article><h3>Comprehensive Plan</h3><p>A lecture can fit inside a commute. I want to check off both without counting the time twice.</p><a href="https://github.com/xjw041102-dev/comprehensive-plan/tree/149ddde9c692e615d52e6709c53581805c8478fe">Explore v0.3.1 ↗</a></article>
+<article><h3>YouShu Finance</h3><p>I built four views of the same financial picture, from individual transactions to a monthly budget. The demo opens with fictional data.</p><a href="https://github.com/xjw041102-dev/youshu-finance">See the ledger ↗</a></article>
+<article><h3>Relationship Notebook</h3><p>I wanted to remember what I promised someone the last time we spoke. This notebook connects a conversation with a follow-up date.</p><a href="https://github.com/xjw041102-dev/relationship-notebook">Explore the notebook ↗</a></article></div>
+</section>
+<section id="field">
+  <small>Experience &nbsp; / &nbsp; On campus and at work</small>
+  <h2>What I’ve done with a team.</h2>
+  <div class="cv">
+    <article><div><small>Campus leadership</small><h3>First-year mentor &amp; class academic representative</h3></div>
+      <p>I helped new students settle in at Zhejiang Gongshang University. My fellow class officers and I collected and passed on more than 20 suggestions and comments from classmates.</p></article>
+    <article><div><small>National student innovation project</small><h3>Home robotics project lead</h3></div>
+      <p>When would a family with young children actually use a robot? I split the research across our team, compared competing products, worked through costs and presented our proposal.</p></article>
+    <article><div><small>2026 · Zhejiang Challenge Cup</small><h3>Provincial gold in entrepreneurship</h3></div>
+      <p>On a separate 12-person team, I prepared our financial projections and financing plan. It’s why I’d ask a club treasurer to show students what changes when sign-ups don’t turn into sales.</p></article>
+    <article><div><small>July – August 2026 · 杭州云途智控</small><h3>Robotics sales engineering support</h3></div>
+      <p>At Ferrero’s annual event, I spoke with the client in English and helped give a live robot dog demo. I also compared X30, X20 and Lite3 configurations for inspection, emergency response and security, and helped coordinate suppliers for DEEP Robotics.</p></article>
+    <article><div><small>Since December 2026 · KPMG</small><h3>Technology consulting intern</h3></div>
+      <p>I modeled how many people might use a supply chain platform at once to estimate the capacity it needed at peak times. I also mapped integrations for a B2B procurement platform.</p></article>
+  </div>
+</section>
+<footer><a href="#home" class="mastName"><img width="30" height="30" src="mark.svg" alt=""> Gary Xia ↑</a><nav aria-label="More from Gary"><a href="lab.html">Campus Lab ↗</a><a href="https://www.linkedin.com/in/jiawei-xia-498645450/">LinkedIn ↗</a><a href="https://github.com/xjw041102-dev">GitHub ↗</a></nav></footer>
+</main>
+<script src="portfolio.js?v=5"></script>
+<script src="planner-031.js"></script>
+<script src="cases.js?v=5"></script>
+</body>
+</html>

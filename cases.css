@@ -242,3 +242,69 @@
 #nightCrop{display:block;width:min(100%,328px);max-height:100%;height:auto;border-radius:8px;object-fit:contain;min-width:0}
 
 #tryEnglish{font-size:14px;color:#345449;margin-top:1px}
+
+/* Match the same action in the two original recordings. */
+.chooseFilm,.variantHead,.chooseFilm>div,.variantHead>div,#trace{display:flex;align-items:center}
+.chooseFilm,.variantHead{justify-content:space-between;gap:7px;flex-wrap:wrap}
+.chooseFilm{margin:0 0 12px}
+.chooseFilm>div,.variantHead>div{gap:2px;padding:3px;background:#ecf1e8;border-radius:30px}
+.chooseFilm button,.variantHead button{padding:8px 14px;background:transparent;color:#305449;font-weight:600;line-height:1.3;font-size:14px}
+.chooseFilm time{font:12px ui-monospace,monospace;margin-left:5px;opacity:.85}
+.chooseFilm button[aria-pressed=true],.variantHead button[aria-pressed=true]{background:var(--ever);color:white}
+.chooseFilm button[aria-pressed=true] time{color:var(--citron)}
+.chooseFilm button:hover:not([aria-pressed=true]),.variantHead button:hover:not([aria-pressed=true]){background:#dce6db}
+.tagLink{font:13px ui-monospace,monospace}
+#trace{gap:5px;margin:12px 0 0}
+#traceTask{font:600 14px ui-monospace,monospace;margin-right:5px}
+#trace button{padding:10px 3px;flex:1;font-size:13px;min-height:42px;border-radius:9px;background:var(--fog);color:var(--ever)}
+#trace button[aria-pressed=true]{background:var(--citron);box-shadow:inset 0 0 0 1px #103c3420}
+#trace button:hover:not([aria-pressed=true]){background:#dde7dd}
+.variantHead{margin-bottom:6px}
+.variantHead>div{background:#dce7db}
+.variantHead button{font-size:13px;padding:6px 11px}
+.variantHead #tryReadout{margin:0}
+#displayWhy{color:#2d554c;font-size:14px;line-height:1.45;margin:10px 0 0;border-top:1px solid #cddcce;padding-top:10px}
+#tryTitle,#tryDue,#tryPlan{font-variant-numeric:tabular-nums}
+#replay .nightFilm{align-self:start}
+#replay .nightMoments button{font-variant-numeric:tabular-nums}
+@media(min-width:641px) and (max-width:990px){
+ #trace{grid-column:2;grid-row:4}
+ .challenge .dorm{grid-row:1/3}
+ .challenge .guess,#trace{grid-row:3;margin:0}
+ .challenge .actionsTest{grid-row:4;margin-top:9px}
+}
+@media(max-width:580px){
+ .chooseFilm button{padding:9px 10px;font-size:13px}
+ .chooseFilm time{font-size:11px;margin-left:2px}
+ .tagLink{font-size:12px}
+ .variantHead button{font-size:12px;padding:7px 9px}
+ .variantHead>div{margin-left:auto}
+ #trace button{font-size:12px;min-height:44px}
+ .nightFilm .fileBar{font-size:12px}
+}
+@media(max-width:370px){
+ .chooseFilm button{padding:9px 6px}
+ .variantHead>div{margin-left:0}
+ .chooseFilm time{font-size:10px}
+ #traceTask{font-size:12px;margin-right:0}
+ #trace{gap:3px}
+ .nightFilm .fileBar{font-size:11px}
+}
+#showMatch{background:transparent;padding:8px 0;color:var(--ever);text-decoration:underline;text-underline-offset:4px;font-size:14px}
+#showMatch:hover{color:#167051}
+#replay #tryTime{padding:0 5px;min-width:133px;max-width:none;flex:1.65}
+#replay .manualTime button{padding:7px 2px}
+#trace button{min-height:44px}
+@media(min-width:641px) and (max-width:990px){
+ .challenge .guess,#trace{margin-top:10px}
+ .challenge .dorm{height:180px}
+ .minuteLine{padding:8px 4px 12px}
+ .minuteLine>div{font-size:12px}
+}
+@media(min-width:641px) and (max-width:788px){
+ #replay .playParser{grid-template-columns:1fr}
+}
+@media(max-width:370px){
+ #replay #tryTime{min-width:126px;padding:0 3px}
+ #replay .manualTime button{font-size:13px}
+}

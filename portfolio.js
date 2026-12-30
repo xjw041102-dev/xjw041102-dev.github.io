@@ -11,7 +11,7 @@ function venue(){
 get('restore').onclick=()=>{get('sold').value=40;get('crew').checked=false;venue()}
 get('sold').oninput=get('crew').onchange=venue;venue()
 const items=[
- ['One hour, two activities','A 60-minute commute starts at 8. You listen to a 30-minute lecture. Move its start time.','Lecture starts at',90,15,'comprehensive-plan'],
+ ['One hour, two activities','A 60-minute commute starts at 8. You listen to a 30-minute lecture. Move its start time.','Lecture starts at',90,15,'comprehensive-plan/tree/149ddde9c692e615d52e6709c53581805c8478fe'],
  ['What can I spend today?','You set aside ¥900 for ten days. Adjust what you have already spent with three days left.','Spent',1200,600,'youshu-finance'],
  ['When should I follow up?','You promised a classmate a prototype on March 1. Today is March 8. Set a reminder interval.','Remind me after',21,7,'relationship-notebook']
 ]
@@ -20,6 +20,7 @@ function pick(j){
  buttons.forEach((b,i)=>{b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',i===j)})
  let [name,story,label,max,n,repo]=items[j];write('case',name);write('story',story)
  get('code').href='https://github.com/xjw041102-dev/'+repo
+ get('code').textContent=j===0?'Planner v0.3.1 source ↗':'See the source ↗'
  param.max=max;param.min=j===2?1:0;param.value=n;param.step=j===1?15:1
  param.oninput=()=>{
  let x=+param.value,o=Math.max(0,Math.min(30,60-x)),left=900-x

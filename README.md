@@ -24,8 +24,10 @@ Move the seat slider on the homepage and take the scenario into the lab. Use **C
 
 ## Three tests from my software
 
+I asked Grok Bot to run the same three tasks twice on [Comprehensive Plan v0.3.1](https://github.com/xjw041102-dev/comprehensive-plan/tree/149ddde9c692e615d52e6709c53581805c8478fe). Switch recordings to compare the same step. After answering, select **Before save**, **Saved** or **Reloaded**. My display prototype replaces relative words like “tomorrow” with a calendar date while keeping the original deadline.
+
 - [Can a robot interrupt itself?](https://xjw041102-dev.github.io/#robot) Switch from 24 to 25 cm, then change whether the chat is waiting or already running. [Download the simulated results](robot-queue.csv) for 109 distances and both chat states.
-- [Which day gets 2 AM?](https://xjw041102-dev.github.io/#replay) Predict where a club poster due at 02:00 lands. Compare the two lists after Grok Bot reloads the planner, then move the deadline by one minute using the [v0.3.1 parser](https://github.com/xjw041102-dev/comprehensive-plan/blob/149ddde9c692e615d52e6709c53581805c8478fe/site/quick-task.js#L74-L83). [Watch the recording](campus-night.mp4)
+- [Which day gets 2 AM?](https://xjw041102-dev.github.io/#replay) Predict where a club poster due at 02:00 lands. Compare the two lists after Grok Bot reloads the planner, then move the deadline by one minute using the [v0.3.1 parser](https://github.com/xjw041102-dev/comprehensive-plan/blob/149ddde9c692e615d52e6709c53581805c8478fe/site/quick-task.js#L74-L83). [First recording](campus-night.mp4) · [Repeat the test](https://xjw041102-dev.github.io/#retest) · [复测中文版](https://xjw041102-dev.github.io/#retest-zh)
 - [Why does 15:00 appear twice?](https://xjw041102-dev.github.io/#budget-test) Grok Bot entered three sample tasks in Comprehensive Plan v0.3.1 and reloaded the page. The deadlines were correct, but the titles repeated the time when the date came first. [Original recording](grok-planner.mp4) · [Independent two-input replay](planner-replay.mp4)
 
 After a lab, open **Feedback** and select one point that was hard to follow. You can copy the draft and send it to the host yourself. Permission to quote it anonymously is optional.

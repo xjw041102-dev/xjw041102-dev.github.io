@@ -115,65 +115,85 @@
 })()
 
 ;(() => {
-  const section = document.getElementById('replay')
-  const find = id => document.getElementById(id)
-  const english = new Map([...section.querySelectorAll('[data-zh]')].map(el => [el,el.textContent]))
-  const labels = new Map([...section.querySelectorAll('[data-zh-label]')].map(el => [el,el.getAttribute('aria-label')]))
-  const clip = find('nightFilm')
-  const firstClip = find('plannerFilm')
-  const moments = [...section.querySelectorAll('.nightMoments button')]
-  const times = [[0,"Grok Bot starts with an empty list for Wednesday, December 30.","Grok Bot 从 12 月 30 日周三的空白计划开始。",-1],[2.4,"First, the club needs the poster by 01:59 tomorrow.","先输入“明天 01:59 前上传海报”。",0],[8,"The 01:59 task stays on Wednesday’s list. The label 次日 means “next day.”","01:59 留在周三，截止栏标明“次日”。",0],[11.2,"Grok Bot changes only the time, from 01:59 to 02:01.","只把截止时间从 01:59 改为 02:01。",1],[16.8,"Moving the deadline by two minutes puts the task on Thursday’s list, December 31.","相差两分钟，计划页切到了 12 月 31 日周四。",1],[19.24,"Grok Bot returns to Wednesday to test 02:00.","回到周三，准备测试 02:00。",1],[20.08,"Now Grok Bot tests the minute in between, exactly 02:00.","最后试两者中间的那一分钟，正好 02:00。",2],[25.68,"02:00 joins 01:59 on Wednesday’s list. Both deadlines are on Thursday.","02:00 和 01:59 都在周三的计划里，实际截止日期都是周四。",2],[28.12,"After a reload, Wednesday still shows 01:59 and 02:00.","刷新后，周三的计划里仍有 01:59 和 02:00。",3],[31.96,"Thursday shows one task at 02:01. All three entries survived the reload.","周四只有 02:01 这一条。刷新后，三条任务都保留了。",4]]
-  const prompt = {"en":"In a fresh, isolated browser on your cloud computer, run the public v0.3.1 release of https://github.com/xjw041102-dev/comprehensive-plan in the Shanghai time zone. Use only the original UI, with no personal accounts, private data or changes to the code. Don’t infer results from the source.\nStarting from today’s list each time, enter these three sample tasks in order and click + after each one.\n明天 01:59 前上传海报\n明天 02:01 前上传海报\n明天 02:00 前上传海报\nRecord the proposed date, the deadline label and which list opens. Refresh, then show both lists with their dates. Return one continuous screen recording and a short report of what you observed. Don’t upload an actual poster, sync data, or publish anything.","zh":"请做一次独立的校园产品实测，并把实拍录屏作为附件发给我。只用你自己的云电脑、全新临时目录和空白浏览器。不要连接我的电脑、浏览器、账号、同步服务或私人文件。仅从 https://github.com/xjw041102-dev/comprehensive-plan 取公开版 v0.3.1，使用原版启动器，时区设为上海。不改源码或仓库，不发布。只操作网页可见控件，可以用 Playwright，不能注入页面、伪造时间或直接写存储。\n场景：校园社团深夜交海报。先别读源码猜答案。在同一个空白会话，跳过引导，从今日任务页开始录屏。按顺序逐字输入“明天 01:59 前上传海报”“明天 02:01 前上传海报”“明天 02:00 前上传海报”，每次核对预填日期和截止时间，停一秒，点＋，让结果停留两秒。每次添加前先回到今天。刷新后在镜头里依次看今天和明天，每页停三秒，确保拍到页首日期与任务行。仅添加这三条样例，不实际提交任何海报。不要预设结果，若有意外请按实报告。\n请直接在这里附上 campus-night.mp4（单段连续真实操作，约30–45秒，1280×800，中文清楚，H.264 静音，只有应用画面，无旁白、无字幕、无拼接）以及一段简短文字，写明版本提交号、三条实际输入、实际计划页日期与截止标签、刷新后两页结果、关键时间点和视频 SHA-256。遇到障碍如实告诉我，别用模拟画面。"}
-  const prompts = [prompt.en, prompt.zh]
-  const dateFirst = '2026-12-30'
-  const dateBudget = '2026-12-28'
-  let chinese = false
-  let budget = location.hash === '#budget-test'
-  let guess = ''
-  let useWord = true
-  const l = (en,zh) => chinese ? zh : en
-  const say = (id, en, zh) => { find(id).textContent = l(en, zh) }
-  const pressed = (el, on) => el.setAttribute('aria-pressed',String(on))
-  const activePrompt = () => prompts[Number(chinese)]
-  const two = n => String(n).padStart(2,'0')
-  const minutes = t => Number(t.slice(0,2))*60 + Number(t.slice(3))
-  const clock = n => two(Math.floor(n / 60)) + ':' + two(n % 60)
-  const current = () => budget ? dateBudget : dateFirst
-
-  function preview() {
-    const time = find('tryTime').value
-    say('tryHeadline',budget ? 'Change the wording':'Move the deadline',budget ? '换个说法试试':'改一分钟试试')
+  const section=document.getElementById('replay')
+  const find=id=>document.getElementById(id)
+  const all=sel=>[...section.querySelectorAll(sel)]
+  const english=new Map(all('[data-zh]').map(el=>[el,el.textContent]))
+  const labels=new Map(all('[data-zh-label]').map(el=>[el,el.getAttribute('aria-label')]))
+  const clip=find('nightFilm'), budgetFilm=find('plannerFilm')
+  const moments=all('.nightMoments button'), stages=all('#trace button')
+  const captions=[[0,"Grok Bot starts with an empty list for Wednesday, December 30.","Grok Bot 从 12 月 30 日周三的空白计划开始。",-1],[2.4,"First, the club needs the poster by 01:59 tomorrow.","先输入“明天 01:59 前上传海报”。",0],[8,"The 01:59 task stays on Wednesday’s list. The label 次日 means “next day.”","01:59 留在周三，截止栏标明“次日”。",0],[11.2,"Grok Bot changes only the time, from 01:59 to 02:01.","只把截止时间从 01:59 改为 02:01。",1],[16.8,"Moving the deadline by two minutes puts the task on Thursday’s list, December 31.","相差两分钟，计划页切到了 12 月 31 日周四。",1],[19.24,"Grok Bot returns to Wednesday to test 02:00.","回到周三，准备测试 02:00。",1],[20.08,"Now Grok Bot tests the minute in between, exactly 02:00.","最后试两者中间的那一分钟，正好 02:00。",2],[25.68,"02:00 joins 01:59 on Wednesday’s list. Both deadlines are on Thursday.","02:00 和 01:59 都在周三的计划里，实际截止日期都是周四。",2],[28.12,"After a reload, Wednesday still shows 01:59 and 02:00.","刷新后，周三的计划里仍有 01:59 和 02:00。",3],[31.96,"Thursday shows one task at 02:01. All three entries survived the reload.","周四只有 02:01 这一条。刷新后，三条任务都保留了。",4]]
+  const prompts={"en":"In a fresh, isolated browser on your cloud computer, run the public v0.3.1 release of https://github.com/xjw041102-dev/comprehensive-plan in the Shanghai time zone. Use only the original UI, with no personal accounts, private data or changes to the code. Verify commit 149ddde9c692e615d52e6709c53581805c8478fe before you start. Stop if it differs. Don’t infer results from the source.\nStarting from today’s list each time, enter these three sample tasks in order and click + after each one.\n明天 01:59 前上传海报\n明天 02:01 前上传海报\n明天 02:00 前上传海报\nRecord the proposed date, the deadline label and which list opens. Refresh, then show both lists with their dates. Return one continuous screen recording and a short report of what you observed. Don’t upload an actual poster, sync data, or publish anything.","zh":"请做一次独立的校园产品实测，并把实拍录屏作为附件发给我。只用你自己的云电脑、全新临时目录和空白浏览器。不要连接我的电脑、浏览器、账号、同步服务或私人文件。仅从 https://github.com/xjw041102-dev/comprehensive-plan 取公开版 v0.3.1，使用原版启动器，时区设为上海。不改源码或仓库，不发布。只操作网页可见控件，可以用 Playwright，不能注入页面、伪造时间或直接写存储。\n场景：校园社团深夜交海报。先别读源码猜答案。在同一个空白会话，跳过引导，从今日任务页开始录屏。按顺序逐字输入“明天 01:59 前上传海报”“明天 02:01 前上传海报”“明天 02:00 前上传海报”，每次核对预填日期和截止时间，停一秒，点＋，让结果停留两秒。每次添加前先回到今天。刷新后在镜头里依次看今天和明天，每页停三秒，确保拍到页首日期与任务行。仅添加这三条样例，不实际提交任何海报。不要预设结果，若有意外请按实报告。\n请直接在这里附上 campus-night.mp4（单段连续真实操作，约30–45秒，1280×800，中文清楚，H.264 静音，只有应用画面，无旁白、无字幕、无拼接）以及一段简短文字，写明版本提交号、三条实际输入、实际计划页日期与截止标签、刷新后两页结果、关键时间点和视频 SHA-256。遇到障碍如实告诉我，别用模拟画面。"}
+  const again="请做一次独立的校园产品实测，并把实拍录屏作为附件发给我。只用你自己的云电脑、全新临时目录和空白浏览器。不要连接我的电脑、浏览器、账号、同步服务或私人文件。仅从 https://github.com/xjw041102-dev/comprehensive-plan 取公开版 v0.3.1，使用原版启动器，时区设为上海。不改源码或仓库，不发布。只操作网页可见控件，可以用 Playwright，不能注入页面、伪造时间或直接写存储。\n场景：校园社团深夜交海报。先别读源码猜答案。在同一个空白会话，跳过引导，从今日任务页开始录屏。按顺序逐字输入“明天 01:59 前上传海报”“明天 02:01 前上传海报”“明天 02:00 前上传海报”，每次核对预填日期和截止时间，停一秒，点＋，让结果停留两秒。每次添加前先回到今天。刷新后在镜头里依次看今天和明天，每页停三秒，确保拍到页首日期与任务行。仅添加这三条样例，不实际提交任何海报。不要预设结果，若有意外请按实报告。\n请直接在这里附上 campus-night.mp4（单段连续真实操作，约30–45秒，1280×800，中文清楚，H.264 静音，只有应用画面，无旁白、无字幕、无拼接）以及一段简短文字，写明版本提交号、三条实际输入、实际计划页日期与截止标签、刷新后两页结果、关键时间点和视频 SHA-256。遇到障碍如实告诉我，别用模拟画面。\n本次只复测旧版，开始前请比对 v0.3.1 的完整提交号必须为 149ddde9c692e615d52e6709c53581805c8478fe。不一致就停止，不要使用 main、新版或其他仓库。请从零运行，附件改名为 campus-night-retest.mp4，以便与原片区分。请把每次点击＋之前界面预填的日期和截止时间也写在同一条回复里。"
+  const reels=[
+    {src:'campus-night',start:[0,2.44,8,11.2,16.8,19.24,20.08,25.68,28.12,31.96],duration:36.72,
+      frames:[9,18,26,30,34],forms:[7.2,15.98,24.97]},
+    {src:'campus-night-retest',start:[0,1.72,7.08,9.96,15.32,17.44,18.2,23.56,25.72,29.48],duration:33.52,
+      frames:[8,16,24,27,31],forms:[6.32,14.65,22.86]}
+  ]
+  const times=['01:59','02:01','02:00']
+  let chinese=false, budget=false, run=0, guess='',useWord=true,prototype=false
+  const l=(en,zh)=>chinese?zh:en
+  function say(id,en,zh){
+    const el=find(id), value=l(en,zh)
+    if(el.textContent!==value)el.textContent=value
+  }
+  function pressed(el,on){
+    if(el.getAttribute('aria-pressed')!==String(on)) el.setAttribute('aria-pressed',String(on))
+  }
+  const activePrompt=()=>chinese?(run?again:prompts.zh):prompts.en
+  const two=n=>String(n).padStart(2,'0')
+  const minutes=t=>Number(t.slice(0,2))*60+Number(t.slice(3))
+  const clock=n=>two(Math.floor(n/60))+':'+two(n%60)
+  function calendar(date,offset=0){
+    const d=new Date(Date.parse(date)+offset*86400000)
+    return d.toLocaleDateString(chinese?'zh-CN':'en-US',{month:'short',day:'numeric',weekday:'short',timeZone:'UTC'})
+  }
+  function preview(){
+    const time=find('tryTime').value
+    say('tryHeadline',budget?'Change the wording':'Move the deadline',budget?'换个说法试试':'改一分钟试试')
     say('tuneLabel',budget?'Start with “today”':'Calendar day',budget?'用“今天”开头':'截止日期')
     say('tryDateWord',budget?(useWord?'✓ Today':'Time first'):(useWord?'Tomorrow ⇄':'Today ⇄'),budget?(useWord?'✓ 今天':'时间开头'):(useWord?'明天 ⇄':'今天 ⇄'))
     find('tryDateWord').setAttribute('aria-label',budget?l('Start with today','用今天开头'):l('Due tomorrow','明天截止'))
     pressed(find('tryDateWord'),useWord)
-    say('tryReadout','Planner v0.3.1 · Your input','综合计划 v0.3.1 · 你的输入')
+    pressed(find('actualView'),!prototype)
+    pressed(find('ideaView'),prototype)
+    say('tryReadout','Your input','你的输入')
     find('tryEnglish').hidden=chinese||!time
+    find('showMatch').hidden=budget||!useWord||!times.includes(time)
+    say('showMatch','See '+time+' in the recording ↑','看 '+time+' 的录屏 ↑')
+    find('displayWhy').hidden=!prototype||!time
+    find('tryTitle').lang=chinese||!prototype?'zh-CN':'en'
     if(!time){
       say('tryLine','Choose a time','请选择一个时间')
-      for (const id of ['tryPlan','tryDue','tryTitle']) find(id).textContent='—'
+      for(const id of ['tryPlan','tryDue','tryTitle']) find(id).textContent='—'
       return
     }
-    const phrase = budget ? (useWord?'今天 ':'')+time+' 前提交预算' : (useWord?'明天 ':'今天 ')+time+' 前上传海报'
-    const out = window.plannerPreview(phrase,current())
-    const delta = Math.round((Date.parse(out.day)-Date.parse(current()))/86400000)
-    const due = delta + Number(out.clock.startsWith('次日 '))
-    const day = offset => [l('Yesterday','昨天'),l('Today','今天'),l('Tomorrow','明天'),l('In two days','后天')][offset+1]
+    const current=budget?'2026-12-28':'2026-12-30'
+    const phrase=budget?(useWord?'今天 ':'')+time+' 前提交预算':(useWord?'明天 ':'今天 ')+time+' 前上传海报'
+    const out=window.plannerPreview(phrase,current)
+    const delta=Math.round((Date.parse(out.day)-Date.parse(current))/86400000)
+    const due=delta+Number(out.clock.startsWith('次日 '))
+    const day=offset=>[l('Yesterday','昨天'),l('Today','今天'),l('Tomorrow','明天'),l('In two days','后天')][offset+1]
     find('tryLine').textContent=phrase
     find('tryEnglish').textContent=budget
       ? (useWord?'Today, submit the budget by '+time+'.':'By '+time+', submit the budget.')
       : 'Upload the poster by '+time+(useWord?' tomorrow.':' today.')
-    find('tryPlan').textContent=out.check?'—':day(delta)
-    find('tryDue').textContent=out.check?'—':day(due)+' '+out.time
-    find('tryTitle').textContent=out.title
-    if(!chinese && budget && out.title==='提交预算') find('tryTitle').textContent+=' · Submit the budget'
+    const viewDay=n=>prototype?calendar(current,n):day(n)
+    find('tryPlan').textContent=out.check?'—':viewDay(delta)
+    find('tryDue').textContent=out.check?'—':viewDay(due)+' '+out.time
+    find('tryTitle').textContent=prototype?(budget?l('Submit the budget','提交预算'):l('Upload the poster','上传海报')):out.title
+    if(!prototype&&!chinese&&out.title==='提交预算')find('tryTitle').textContent+=' · Submit the budget'
+    if(budget) say('displayWhy','I’d keep the time in one place, whichever word comes first.','无论时间写在句首还是句中，我都只在截止栏显示一次。')
+    else say('displayWhy','“Tomorrow” changes meaning overnight. I’d keep the same list and show the calendar date next to the deadline.','过了一夜，“明天”就变了。我会保留原来的计划归属，把明确日期放在截止时间旁。')
   }
   function resetParser(){
     useWord=true
+    prototype=false
     find('tryTime').value=budget?'15:00':'01:59'
     preview()
   }
-  for (const [id,step] of [['beforeMin',-1],['afterMin',1]]) find(id).onclick=()=>{
+  for(const [id,step] of [['beforeMin',-1],['afterMin',1]])find(id).onclick=()=>{
     const t=find('tryTime')
     t.value=clock((minutes(t.value||(budget?'15:00':'01:59'))+1440+step)%1440)
     preview()
@@ -181,71 +201,149 @@
   find('tryTime').oninput=preview
   find('tryDateWord').onclick=()=>{useWord=!useWord;preview()}
   find('resetParser').onclick=resetParser
+  find('ideaView').onclick=()=>{prototype=true;preview()}
+  find('actualView').onclick=()=>{prototype=false;preview()}
 
-  const lens = find('nightCrop')
-  const context = lens.getContext('2d')
-  let zoom = false
-  function magnify(t) {
-    if (!zoom || !context || clip.seeking || clip.readyState<2) return
-    const thursday = (t >= 16.8 && t < 19.24) || t >= 31.96
-    const adding = (t >= 11.2 && t < 16.8) || (t >= 20.08 && t < 25.68)
-    const y = thursday ? 401 : adding ? 427 : 362
-    const label = thursday ? l('Thursday · Dec 31','12 月 31 日 周四') : l('Wednesday · Dec 30','12 月 30 日 周三')
-    const title = label + l('  /  Close-up','  /  任务特写')
-    if(find('nightLensLabel').textContent!==title) find('nightLensLabel').textContent=title
+  const lens=find('nightCrop'), context=lens.getContext('2d')
+  let zoom=false, task=2, phase=1, pending=null, rendered=''
+  const reel=()=>reels[run]
+  function highlight(t){
+    const stamps=reel().start
+    let i=0
+    while(i+1<stamps.length && t+.015>=stamps[i+1])i++
+    return i
+  }
+  function magnify(i){
+    if(!zoom||!context||clip.seeking||clip.readyState<2||pending!==null)return
+    const thursday=i===4||i===9
+    const entry=i===1||i===3||i===6
+    const y=thursday?401:i===3||i===6?427:362
+    const label=entry?l('Input field','输入框'):thursday?l('Thursday · Dec 31','12 月 31 日 周四'):l('Wednesday · Dec 30','12 月 30 日 周三')
+    const title=label+l('  /  Close-up','  /  任务特写')
+    if(find('nightLensLabel').textContent!==title)find('nightLensLabel').textContent=title
     context.drawImage(clip,322,y,lens.width,lens.height,0,0,lens.width,lens.height)
     lens.parentElement.hidden=false
   }
-  function annotate() {
-    const t = clip.currentTime + .024
-    magnify(t)
-    const cue = times.filter(v => v[0] <= t).at(-1)
-    const text = cue[chinese?2:1]
-    if(find('nightCue').textContent!==text) find('nightCue').textContent=text
-    moments.forEach((b,i)=>{
-      const value=String(i===cue[3])
-      if (b.getAttribute('aria-pressed')!==value) b.setAttribute('aria-pressed',value)
-    })
+  function annotate(){
+    const t=pending??clip.currentTime
+    const i=highlight(t)
+    const cue=captions[i]
+    const selected=cue[3]
+    if(selected>=0&&selected<3&&i!==5)task=selected
+    if(i===5)task=2
+    if(selected===3&&task===1)task=2
+    if(selected===4)task=1
+    phase=i>=8?2:([1,3,6].includes(i)?0:1)
+    let text=cue[chinese?2:1]
+    if(phase===0&&t>=reel().forms[task]-.35){
+      const date=task===1?'31':'30'
+      text=l('Before saving, the form shows Dec '+date+' and '+times[task]+'.','点「＋」前，日期预填为 12 月 '+date+' 日，截止时间是 '+times[task]+'。')
+    }
+    if(find('nightCue').textContent!==text)find('nightCue').textContent=text
+    moments.forEach((b,k)=>pressed(b,k===selected))
+    stages.forEach((b,k)=>pressed(b,k===phase))
+    renderGuess()
+    magnify(i)
   }
-  function jump(i) {
+  function seek(t){
     clip.pause()
-    zoom=true
-    find('resetNight').hidden=false
-    if(clip.readyState===0) clip.preload='auto'
-    clip.currentTime=Number(moments[i].dataset.jump)
+    pending=t
+    if(clip.readyState>=1){
+      pending=null
+      clip.currentTime=t
+    }else clip.preload='auto'
     annotate()
+  }
+  clip.addEventListener('loadedmetadata',()=>{
+    if(pending!==null)seek(pending)
+    else annotate()
+  })
+  function jump(k){
+    zoom=true
+    if(k<3)task=k
+    else if(k===4)task=1
+    else if(task===1)task=2
+    if(!budget){useWord=true;find('tryTime').value=times[task];preview()}
+    seek(reel().frames[k])
   }
   moments.forEach((b,i)=>b.onclick=()=>jump(i))
-  for (const event of ['timeupdate','seeked','loadedmetadata','play']) clip.addEventListener(event,annotate)
+  find('showMatch').onclick=()=>{
+    const k=times.indexOf(find('tryTime').value)
+    if(k<0||!useWord||budget)return
+    jump(k)
+    stages[1].focus({preventScroll:true})
+    lens.parentElement.parentElement.scrollIntoView({block:'center',behavior:'instant'})
+  }
+  stages.forEach((b,i)=>b.onclick=()=>{
+    if(i===0)seek(reel().forms[task])
+    else jump(i===1?task:task===1?4:3)
+  })
+  for(const event of ['timeupdate','seeked','loadeddata','pause'])clip.addEventListener(event,annotate)
   clip.addEventListener('play',()=>{
-    firstClip.pause()
+    budgetFilm.pause()
     zoom=true
-    find('resetNight').hidden=false
     annotate()
   })
-  firstClip.addEventListener('play',()=>clip.pause())
+  budgetFilm.addEventListener('play',()=>clip.pause())
+  function chooseRun(n){
+    if(n===run)return
+    clip.pause()
+    const old=reel(),t=pending??clip.currentTime
+    const idx=highlight(t)
+    const pos=[...old.frames,...old.forms].findIndex(x=>Math.abs(x-t)<.12)
+    const frac=(t-old.start[idx])/((old.start[idx+1]??old.duration)-old.start[idx])
+    run=n
+    const dst=reel()
+    const mapped=dst.start[idx]+frac*((dst.start[idx+1]??dst.duration)-dst.start[idx])
+    pending=pos>=0?[...dst.frames,...dst.forms][pos]:Math.max(0,Math.min(mapped,dst.duration-.05))
+    lens.parentElement.hidden=true
+    clip.poster=dst.src+'.jpg'
+    clip.src=dst.src+'.mp4'
+    clip.preload='auto'
+    clip.load()
+  }
+  function filmLabels(){
+    pressed(find('firstRun'),run===0)
+    pressed(find('repeatRun'),run===1)
+    find('filmDownload').href=reel().src+'.mp4'
+    say('runLabel','Grok Bot · '+(run?'09:12':'02:16')+' Shanghai time','Grok Bot · 北京时间 '+(run?'09:12':'02:16'))
+    moments.forEach((b,k)=>{
+      b.dataset.jump=reel().frames[k]
+      b.querySelector('time').textContent='0:'+two(reel().frames[k])
+    })
+    clip.setAttribute('aria-label',l('Grok Bot testing poster deadlines, '+(run?'retest':'first run'),'Grok Bot 海报截止时间'+(run?'复测':'首测')))
+  }
   function renderGuess(){
+    const key=[guess,zoom,chinese,task].join('/')
+    if(key===rendered)return
+    rendered=key
     pressed(find('pickToday'),guess==='today')
     pressed(find('pickTomorrow'),guess==='tomorrow')
     find('pickToday').parentNode.classList.toggle('isDone',!!guess)
     find('resetNight').hidden=!guess&&!zoom
+    find('trace').hidden=!zoom
+    find('pickToday').parentElement.hidden=zoom
+    say('traceTask',times[task],times[task])
     say('missingDay',guess?'Today’s list':'?',guess?'今天的计划':'?')
     const verdict=find('verdict')
-    if(!guess) {
+    if(!zoom){
       say('verdict','Pick a list to jump to the answer in the recording.','选一天，直接看 Grok Bot 实测的那一刻。')
       return
     }
     const lead=document.createElement('strong')
-    lead.textContent=guess==='today'?l('Right, today’s list. ','猜对了。'):l('It’s on today’s list. ','它在今天的计划里。')
-    verdict.replaceChildren(lead,l('The deadline is still tomorrow. My planner keeps late work together through 02:00. The next list starts at 02:01.','截止时间仍然是明天。为了把同一晚的任务放在一起，我把凌晨 02:00 也算进前一天的计划。02:01 才换页。'))
+    if(task===1){
+      lead.textContent=l('02:01 goes on tomorrow’s list. ','02:01 排在明天。')
+      verdict.replaceChildren(lead,l('The title still says “tomorrow” on Thursday’s page. Try my prototype below to see how I’d make the deadline clear.','打开周四的计划，标题里还写着“明天”。切到下方的“我的原型”，看看用具体日期会怎样。'))
+    }else{
+      const intro=task===2&&guess==='today'?l('Right! ','猜对了。'):''
+      lead.textContent=intro+times[task]+l(' goes on today’s list. ',' 排在今天。')
+      verdict.replaceChildren(lead,l('It’s still due tomorrow. I keep work from the same night together through 02:00. The next list starts at 02:01.','实际截止时间仍然是明天。为了把同一晚的事放在一起，我把凌晨 02:00 也算进前一天的计划。02:01 才换页。'))
+    }
   }
   for (const [id,choice] of [['pickToday','today'],['pickTomorrow','tomorrow']]) find(id).onclick=()=>{
     guess=choice
-    renderGuess()
     jump(2)
-    useWord=true
-    find('tryTime').value='02:00'
-    preview()
+    stages[1].focus({preventScroll:true})
   }
   find('resetNight').onclick=()=>{
     guess=''
@@ -253,9 +351,10 @@
     lens.parentElement.hidden=true
     renderGuess()
     resetParser()
+    find('pickToday').focus({preventScroll:true})
     clip.pause()
-    clip.currentTime=0
-    annotate()
+    task=2
+    seek(0)
   }
   function renderLang(){
     section.lang=chinese?'zh-CN':'en'
@@ -265,12 +364,13 @@
     say('testLang','中文','English')
     find('promptStatus').textContent=''
     find('testBrief').textContent=activePrompt()
+    filmLabels()
     renderGuess()
     annotate()
     preview()
-    firstClip.dispatchEvent(new Event('planner-locale'))
+    budgetFilm.dispatchEvent(new Event('planner-locale'))
   }
-  find('testLang').onclick=()=>{chinese=!chinese;renderLang()}
+  find('testLang').onclick=()=>{chinese=!chinese;renderLang();remember()}
   find('copyTest').onclick=async()=>{
     try{
       await navigator.clipboard.writeText(activePrompt())
@@ -284,7 +384,7 @@
   }
   function show(isBudget){
     if(isBudget) clip.pause()
-    else firstClip.pause()
+    else budgetFilm.pause()
     budget=isBudget
     find('budget').hidden=!budget
     find('posterCase').hidden=budget
@@ -292,16 +392,31 @@
     pressed(find('budgetTab'),budget)
     resetParser()
   }
+  function remember(){
+    const id=(budget?'#budget-test':run?'#retest':'#replay')+(chinese?'-zh':'')
+    try{history.replaceState(null,'',id)}catch{}
+  }
   function switchCase(isBudget){
-    if(budget===isBudget) return
+    if(budget===isBudget)return
     show(isBudget)
-    try{history.replaceState(null,'',isBudget?'#budget-test':'#replay')}catch{}
+    if(!budget&&zoom){find('tryTime').value=times[task];preview()}
+    remember()
+  }
+  function route(){
+    const id=location.hash.replace(/-zh$/,'')
+    if(!['#retest','#replay','#night','#budget-test'].includes(id))return
+    chinese=location.hash.endsWith('-zh')
+    chooseRun(Number(id==='#retest'))
+    show(id==='#budget-test')
+    renderLang()
   }
   find('nightTab').onclick=()=>switchCase(false)
   find('budgetTab').onclick=()=>switchCase(true)
-  window.addEventListener('hashchange',()=>{
-    if(['#night','#replay','#budget-test'].includes(location.hash)) show(location.hash==='#budget-test')
-  })
-  show(budget)
+  for(const [n,b] of [find('firstRun'),find('repeatRun')].entries()){
+    b.onclick=()=>{chooseRun(n);renderLang();remember()}
+  }
+  window.addEventListener('hashchange',route)
+  show(false)
   renderLang()
+  route()
 })()
